@@ -1,0 +1,97 @@
+{
+ "cases": 4184,
+ "countries": 23,
+ "dates": 12,
+ "rules": {
+  "persistence@0.3": {
+   "payouts": 1412,
+   "hits": 1107,
+   "false_alarms": 305,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 66,
+   "false_alarms_per_hit": 0.28
+  },
+  "full@0.3": {
+   "payouts": 1406,
+   "hits": 1110,
+   "false_alarms": 296,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 92,
+   "false_alarms_per_hit": 0.27
+  },
+  "fews@0.3": {
+   "payouts": 1462,
+   "hits": 1182,
+   "false_alarms": 280,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 190,
+   "false_alarms_per_hit": 0.24
+  },
+  "persistence_dark@0.3": {
+   "payouts": 1281,
+   "hits": 914,
+   "false_alarms": 367,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 82,
+   "false_alarms_per_hit": 0.4
+  },
+  "dark@0.3": {
+   "payouts": 1103,
+   "hits": 827,
+   "false_alarms": 276,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 72,
+   "false_alarms_per_hit": 0.33
+  },
+  "persistence@0.5": {
+   "payouts": 1216,
+   "hits": 1041,
+   "false_alarms": 175,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 0,
+   "false_alarms_per_hit": 0.17
+  },
+  "full@0.5": {
+   "payouts": 986,
+   "hits": 897,
+   "false_alarms": 89,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 13,
+   "false_alarms_per_hit": 0.1
+  },
+  "fews@0.5": {
+   "payouts": 1235,
+   "hits": 1108,
+   "false_alarms": 127,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 165,
+   "false_alarms_per_hit": 0.11
+  },
+  "persistence_dark@0.5": {
+   "payouts": 1058,
+   "hits": 808,
+   "false_alarms": 250,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 54,
+   "false_alarms_per_hit": 0.31
+  },
+  "dark@0.5": {
+   "payouts": 606,
+   "hits": 536,
+   "false_alarms": 70,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 16,
+   "false_alarms_per_hit": 0.13
+  }
+ }
+}

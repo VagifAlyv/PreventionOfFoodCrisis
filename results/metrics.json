@@ -305,7 +305,7 @@
   "Benin": {
    "persistence": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -341,7 +341,7 @@
    },
    "fews": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -755,7 +755,7 @@
   "El Salvador": {
    "persistence": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -791,7 +791,7 @@
    },
    "fews": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2133,7 +2133,7 @@
   "Angola": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2159,7 +2159,7 @@
   "Benin": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2263,7 +2263,7 @@
   "Central African Republic": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2315,7 +2315,7 @@
   "Colombia": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2341,7 +2341,7 @@
   "Côte d’Ivoire": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2393,7 +2393,7 @@
   "El Salvador": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2497,7 +2497,7 @@
   "Honduras": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2549,7 +2549,7 @@
   "Lebanon": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2679,7 +2679,7 @@
   "Nepal": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2757,7 +2757,7 @@
   "Pakistan": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2835,7 +2835,7 @@
   "Sri Lanka": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2887,7 +2887,7 @@
   "Syria": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2913,7 +2913,7 @@
   "Togo": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2965,7 +2965,7 @@
   "Ukraine": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,
@@ -2991,7 +2991,7 @@
   "Venezuela": {
    "persistence_dark": {
     "n": 0,
-    "mae": NaN,
+    "mae": null,
     "accuracy": null,
     "precision": null,
     "recall": null,

@@ -3,69 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dark Region Hunger Monitor</title>
+    <title>Forecasting hunger where monitoring has gone dark</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
         color-scheme: light;
-        --paper: #edf0f2;
-        --surface: #f8fafb;
-        --ink: #16202b;
-        --ink2: #4a5663;
-        --muted: #7d8894;
-        --line: #d3d9de;
-        --grid: #e3e7ea;
-        --obs: #2f6db5;
-        --model: #6b4fbb;
-        --fews: #2e8b57;
-        --dark: #3b4a5a;
-        --empty: #e3e8eb;
-        --note: #fbf3e2;
-        --note-line: #e8c98a;
-        --focus: #2f6db5;
+        --paper: #eef1ef;
+        --surface: #f8faf9;
+        --ink: #17212b;
+        --ink2: #44505b;
+        --muted: #737e88;
+        --line: #c9d1ce;
+        --grid: #dde3e1;
+        --obs: #1d5fa8;
+        --model: #5b3fa8;
+        --fews: #17796f;
+        --dark: #34475a;
+        --empty: #dfe5e3;
+        --note: #e4ebe8;
+        --note-line: #17212b;
+        --focus: #1d5fa8;
+        --night: #0f1b27;
+        --night-land: #243849;
+        --night-line: #3a5368;
+        --night-ink: #c9d6e2;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
           color-scheme: dark;
-          --paper: #10151b;
-          --surface: #171d24;
-          --ink: #e6ebef;
-          --ink2: #a9b4be;
-          --muted: #77828d;
-          --line: #2b343e;
-          --grid: #222a33;
-          --obs: #5b9be6;
-          --model: #9c83e8;
-          --fews: #4fb57e;
+          --paper: #11171d;
+          --surface: #161e25;
+          --ink: #e4eaee;
+          --ink2: #a8b3bc;
+          --muted: #76818b;
+          --line: #2a343d;
+          --grid: #212a32;
+          --obs: #5e9de6;
+          --model: #a08ae8;
+          --fews: #4cb5a8;
           --dark: #8a9aab;
-          --empty: #222a33;
-          --note: #2a2316;
-          --note-line: #6e5527;
-          --focus: #5b9be6;
+          --empty: #24303a;
+          --note: #1a232b;
+          --note-line: #a8b3bc;
+          --focus: #5e9de6;
+          --night: #080e14;
+          --night-land: #1c2b38;
+          --night-line: #2f4354;
+          --night-ink: #9fb0bf;
         }
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --paper: #10151b;
-        --surface: #171d24;
-        --ink: #e6ebef;
-        --ink2: #a9b4be;
-        --muted: #77828d;
-        --line: #2b343e;
-        --grid: #222a33;
-        --obs: #5b9be6;
-        --model: #9c83e8;
-        --fews: #4fb57e;
-        --dark: #8a9aab;
-        --empty: #222a33;
-        --note: #2a2316;
-        --note-line: #6e5527;
-        --focus: #5b9be6;
       }
       * {
         box-sizing: border-box;
@@ -77,51 +67,52 @@
         font: 15px/1.55 "Public Sans", -apple-system, "Segoe UI", sans-serif;
       }
       main {
-        max-width: 1220px;
+        max-width: 1240px;
         margin: 0 auto;
-        padding: 32px 16px 64px;
+        padding: 40px 20px 72px;
       }
       h1,
       h2 {
-        font-family: "Source Serif 4", Georgia, serif;
-        font-weight: 650;
-        letter-spacing: -0.01em;
+        font-family: "Archivo", "Public Sans", sans-serif;
+        font-stretch: 72%;
+        font-weight: 760;
+        letter-spacing: -0.005em;
       }
       h1 {
-        font-size: clamp(30px, 4.4vw, 46px);
-        line-height: 1.08;
-        margin: 0 0 12px;
-        max-width: 17ch;
+        font-size: clamp(40px, 6vw, 76px);
+        line-height: 0.95;
+        margin: 0 0 20px;
+        max-width: 19ch;
+        text-wrap: balance;
       }
       h2 {
-        font-size: 22px;
-        line-height: 1.25;
-        margin: 0 0 6px;
+        font-size: clamp(24px, 2.6vw, 30px);
+        line-height: 1.1;
+        margin: 0 0 8px;
       }
       h3 {
-        font-size: 14px;
+        font-size: 15px;
         margin: 0 0 4px;
-        font-weight: 600;
+        font-weight: 650;
       }
       p {
         margin: 0 0 10px;
       }
       .lede {
         color: var(--ink2);
-        max-width: 62ch;
-        font-size: 16.5px;
+        max-width: 64ch;
+        font-size: 17px;
+        line-height: 1.6;
       }
       .sub {
         color: var(--ink2);
-        font-size: 13.5px;
-        max-width: 78ch;
+        font-size: 14px;
+        max-width: 76ch;
       }
       section {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 22px;
-        margin-top: 18px;
+        border-top: 2px solid var(--ink);
+        padding: 18px 0 8px;
+        margin-top: 48px;
       }
       button,
       select {
@@ -131,16 +122,19 @@
         outline: 2px solid var(--focus);
         outline-offset: 2px;
       }
+      code {
+        font-size: 0.95em;
+      }
 
       /* hero */
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
         gap: 28px;
         align-items: start;
-        margin-top: 22px;
+        margin-top: 30px;
       }
-      @media (max-width: 900px) {
+      @media (max-width: 960px) {
         .hero {
           grid-template-columns: 1fr;
         }
@@ -148,9 +142,21 @@
       .mapwrap {
         position: relative;
         background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 10px;
+        border-radius: 4px;
+        padding: 12px 12px 14px;
+        transition: background-color 0.5s ease;
+        --map-land: var(--empty);
+        --map-off: var(--grid);
+        --map-line: var(--line);
+      }
+      .mapwrap.is-dark {
+        background: var(--night);
+        --map-land: var(--night-land);
+        --map-off: var(--night);
+        --map-line: var(--night-line);
+      }
+      .mapwrap.is-dark .sub {
+        color: var(--night-ink);
       }
       #map {
         width: 100%;
@@ -158,15 +164,14 @@
         display: block;
       }
       #map path.land {
-        stroke: var(--line);
         stroke-width: 0.6px;
         vector-effect: non-scaling-stroke;
+        transition: fill 0.5s ease;
       }
       #map path.land:hover {
         stroke: var(--ink2);
       }
       #map circle {
-        stroke: var(--ink);
         stroke-width: 0.5px;
         vector-effect: non-scaling-stroke;
         cursor: pointer;
@@ -176,20 +181,14 @@
       #map circle.sel {
         stroke-width: 2px;
       }
-      .mapwrap.is-dark #map circle {
-        filter: saturate(0.85);
-      }
       .darkbadge {
         position: absolute;
-        top: 16px;
-        left: 18px;
-        font-size: 12.5px;
-        background: var(--dark);
-        color: var(--surface);
-        padding: 4px 9px;
-        border-radius: 4px;
+        top: 14px;
+        left: 16px;
+        font-size: 13px;
+        color: var(--night-ink);
         opacity: 0;
-        transition: opacity 0.3s;
+        transition: opacity 0.4s;
         z-index: 1;
       }
       .mapwrap.is-dark .darkbadge {
@@ -198,53 +197,61 @@
       .switch {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        overflow: hidden;
-        margin: 4px 0 14px;
+        gap: 6px;
+        margin: 0 0 16px;
       }
       .switch button {
-        border: 0;
-        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: transparent;
         color: var(--ink2);
         padding: 10px 12px;
         text-align: left;
         cursor: pointer;
         line-height: 1.3;
       }
-      .switch button + button {
-        border-left: 1px solid var(--line);
-      }
       .switch button b {
         display: block;
         color: var(--ink);
-        font-weight: 600;
+        font-weight: 650;
+        margin-bottom: 2px;
       }
       .switch button span {
-        font-size: 12.5px;
+        font-size: 13px;
       }
-      .switch button[aria-pressed="true"] {
+      #scLive[aria-pressed="true"] {
         background: var(--ink);
+        border-color: var(--ink);
         color: var(--paper);
+      }
+      #scDark[aria-pressed="true"] {
+        background: var(--night);
+        border-color: var(--night);
+        color: var(--night-ink);
       }
       .switch button[aria-pressed="true"] b {
-        color: var(--paper);
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        #scLive[aria-pressed="true"] b {
+          color: var(--paper);
+        }
       }
       .row {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px 16px;
+        gap: 10px 18px;
         align-items: center;
       }
       .seg {
         display: inline-flex;
         border: 1px solid var(--line);
-        border-radius: 6px;
+        border-radius: 4px;
         overflow: hidden;
       }
       .seg button {
         border: 0;
-        background: var(--surface);
+        background: transparent;
         color: var(--ink2);
         padding: 6px 11px;
         font-size: 13.5px;
@@ -258,15 +265,15 @@
         color: var(--paper);
       }
       select {
-        font-size: 13.5px;
+        font-size: 14px;
         padding: 6px 8px;
-        border-radius: 6px;
+        border-radius: 4px;
         border: 1px solid var(--line);
         background: var(--surface);
         color: var(--ink);
       }
       .lbl {
-        font-size: 13px;
+        font-size: 13.5px;
         color: var(--muted);
         margin-right: 6px;
       }
@@ -274,32 +281,34 @@
         list-style: none;
         margin: 10px 0 0;
         padding: 0;
+        border-top: 1px solid var(--line);
       }
       .watch li {
         display: grid;
-        grid-template-columns: 1fr 64px 92px;
+        grid-template-columns: 1fr 56px 84px;
         gap: 8px;
         align-items: center;
-        padding: 7px 4px;
+        padding: 8px 4px;
         border-bottom: 1px solid var(--grid);
         cursor: pointer;
-        font-size: 14px;
+        font-size: 14.5px;
       }
       .watch li:hover {
-        background: var(--paper);
+        background: var(--surface);
       }
       .watch .c {
         color: var(--muted);
-        font-size: 12.5px;
+        font-size: 13px;
+        margin-left: 4px;
       }
       .watch .n {
         text-align: right;
         font-variant-numeric: tabular-nums;
-        font-weight: 600;
+        font-weight: 650;
       }
       .watch .ch {
         text-align: right;
-        font-size: 12.5px;
+        font-size: 13px;
         color: var(--ink2);
         font-variant-numeric: tabular-nums;
       }
@@ -307,53 +316,53 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 12.5px;
+        font-size: 13px;
         color: var(--ink2);
-        margin-top: 8px;
+        margin-top: 10px;
         flex-wrap: wrap;
       }
       .ramp i {
         display: inline-block;
         width: 150px;
-        height: 9px;
+        height: 10px;
         border-radius: 2px;
       }
 
       /* scoreboard */
       .score {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 0;
-        margin-top: 14px;
-        border-top: 1px solid var(--line);
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0 28px;
+        margin-top: 18px;
       }
       .score > div {
-        padding: 14px 16px 14px 0;
-        border-bottom: 1px solid var(--line);
+        padding: 12px 0 14px;
+        border-top: 1px solid var(--line);
       }
       .score .k {
-        font-size: 13.5px;
-        color: var(--ink2);
+        font-size: 14px;
+        font-weight: 600;
         display: flex;
-        gap: 7px;
+        gap: 8px;
         align-items: center;
       }
       .score .v {
-        font-family: "Source Serif 4", Georgia, serif;
-        font-size: 34px;
-        font-weight: 650;
-        line-height: 1.1;
-        margin-top: 4px;
+        font-family: "Archivo", "Public Sans", sans-serif;
+        font-stretch: 72%;
+        font-size: 56px;
+        font-weight: 700;
+        line-height: 1;
+        margin: 8px 0 6px;
         font-variant-numeric: tabular-nums;
       }
       .score .d {
-        font-size: 13px;
+        font-size: 13.5px;
         color: var(--ink2);
       }
       .score .x {
-        font-size: 12.5px;
+        font-size: 13px;
         color: var(--muted);
-        margin-top: 4px;
+        margin-top: 6px;
       }
       .dot {
         width: 10px;
@@ -365,10 +374,10 @@
       .note {
         background: var(--note);
         border-left: 3px solid var(--note-line);
-        padding: 10px 14px;
-        font-size: 14px;
-        margin-top: 16px;
-        max-width: 92ch;
+        padding: 12px 16px;
+        font-size: 15px;
+        margin-top: 18px;
+        max-width: 90ch;
       }
       .scroll {
         overflow-x: auto;
@@ -384,10 +393,10 @@
       .legend {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px;
-        font-size: 12.5px;
+        gap: 16px;
+        font-size: 13px;
         color: var(--ink2);
-        margin: 8px 0;
+        margin: 10px 0;
         align-items: center;
       }
       .legend span {
@@ -398,19 +407,20 @@
       table {
         border-collapse: collapse;
         width: 100%;
-        font-size: 13.5px;
+        font-size: 14px;
       }
       th,
       td {
         text-align: left;
-        padding: 7px 10px;
+        padding: 8px 10px 8px 0;
         border-bottom: 1px solid var(--grid);
         white-space: nowrap;
       }
       th {
-        font-size: 12.5px;
+        font-size: 13px;
         color: var(--muted);
         font-weight: 600;
+        border-bottom-color: var(--line);
       }
       .num {
         text-align: right;
@@ -418,21 +428,21 @@
       }
       .bar {
         height: 8px;
-        border-radius: 4px;
-        background: var(--obs);
+        border-radius: 1px;
+        background: var(--ink2);
         display: inline-block;
         vertical-align: middle;
       }
       .grid2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        gap: 0 40px;
       }
       .grid3 {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-        margin-top: 16px;
+        gap: 24px;
+        margin-top: 20px;
       }
       @media (max-width: 900px) {
         .grid2,
@@ -446,8 +456,8 @@
         background: var(--ink);
         color: var(--paper);
         padding: 8px 10px;
-        border-radius: 5px;
-        font-size: 12.5px;
+        border-radius: 4px;
+        font-size: 13px;
         line-height: 1.45;
         max-width: 290px;
         opacity: 0;
@@ -455,27 +465,27 @@
         z-index: 10;
       }
       ul.plain {
-        margin: 8px 0 0;
+        margin: 12px 0 0;
         padding-left: 18px;
       }
       ul.plain li {
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
       footer {
         color: var(--muted);
-        font-size: 12.5px;
-        margin-top: 20px;
+        font-size: 13px;
+        margin-top: 48px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
         max-width: 100ch;
       }
       footer a {
         color: inherit;
       }
-      .ci {
-        font-size: 12.5px;
-        color: var(--muted);
-      }
       @media (prefers-reduced-motion: reduce) {
+        .mapwrap,
         #map path,
+        #map circle,
         .darkbadge {
           transition: none;
         }
@@ -486,36 +496,34 @@
     <main>
       <h1>Forecasting hunger where monitoring has gone dark</h1>
       <p class="lede">
-        In 2025 the main famine early-warning system went offline for months
-        after its funding stopped. This tool forecasts, four months ahead, how
-        much of each region will be in crisis (IPC phase 3 or worse) in every
-        country FEWS NET monitors where the data joins up, using only data
-        nobody has to go and collect: satellite rainfall and market prices.
-        Every score below is from real data the model never saw while training.
+        In 2025 FEWS NET, the main famine early-warning system, went offline for
+        months after its funding stopped. This tool forecasts, four months
+        ahead, how much of each region will be in crisis (IPC phase 3 or worse),
+        using data nobody has to collect on the ground: satellite rainfall and
+        market prices. Every score below comes from forecasts the model made
+        before the outcome was known.
       </p>
 
       <div class="hero">
         <div class="mapwrap" id="mapwrap">
-          <span class="darkbadge">Last ground assessment is 12+ months old</span>
+          <span class="darkbadge">Newest ground assessment is 12+ months old</span>
           <svg id="map" role="img" aria-label="World map of forecast share in crisis by region"></svg>
-          <p class="sub" id="mapNote" style="margin:6px 0 0;font-size:12.5px"></p>
+          <p class="sub" id="mapNote" style="margin: 8px 0 0; font-size: 12.5px"></p>
         </div>
         <div>
           <div class="switch" role="group" aria-label="Scenario">
             <button id="scLive" aria-pressed="true">
-              <b>Monitoring working</b
-              ><span>A recent FEWS NET assessment exists</span>
+              <b>Monitoring working</b><span>A recent FEWS NET assessment exists</span>
             </button>
             <button id="scDark" aria-pressed="false">
-              <b>Monitoring gone dark</b
-              ><span>No assessment in the last 12 months</span>
+              <b>Monitoring gone dark</b><span>No assessment in the last 12 months</span>
             </button>
           </div>
           <div class="row">
             <span><span class="lbl">Country</span><select id="countrySel" aria-label="Country"></select></span>
             <span><span class="lbl">Forecast for</span><select id="dateSel" aria-label="Forecast date"></select></span>
           </div>
-          <h3 style="margin-top: 16px" id="watchTitle"></h3>
+          <h3 style="margin-top: 20px" id="watchTitle"></h3>
           <p class="sub" id="watchSub" style="margin: 0"></p>
           <ul class="watch" id="watch"></ul>
           <div class="ramp" id="ramp"></div>
@@ -536,8 +544,8 @@
         </div>
         <p class="sub">
           Share of the region's monitored units in IPC phase 3 or worse. Above
-          the dashed 50% line the region counts as in crisis. Forecasts are
-          shown for the test period only, each made four months before the date.
+          the dashed 50% line the region counts as in crisis. Forecasts appear
+          for the test period only, each made four months before its date.
         </p>
         <div class="legend" id="lineLegend"></div>
         <div class="scroll"><svg id="line"></svg></div>
@@ -550,7 +558,7 @@
           One cell per region and FEWS NET assessment date, for the chosen
           country (or the country of the chosen region). Click a row to open that region.
         </p>
-        <div class="row" style="margin: 10px 0 4px">
+        <div class="row" style="margin: 12px 0 4px">
           <span><span class="lbl">Show</span><span class="seg" id="modeSeg"></span></span>
         </div>
         <div class="legend" id="heatLegend"></div>
@@ -560,9 +568,7 @@
       <div class="grid2">
         <section>
           <h2>Where it fails</h2>
-          <p class="sub">
-            Largest misses of the forecast shown above, on the test period.
-          </p>
+          <p class="sub">The largest misses of the chosen forecast in the test period.</p>
           <div class="scroll"><table id="missTable"></table></div>
         </section>
         <section>
@@ -581,7 +587,7 @@
     <script>
       const D = window.EWS_DATA;
       const $ = (id) => document.getElementById(id);
-      const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const css = (v, node = document.documentElement) => getComputedStyle(node).getPropertyValue(v).trim();
       const pct = (v) => (v == null ? "–" : Math.round(v * 100) + "%");
       const NS = "http://www.w3.org/2000/svg";
       const el = (tag, attrs = {}, text) => {
@@ -685,7 +691,7 @@
         D.world.forEach((c) => {
           const cov = COV.get(c.iso2), inModel = cov && cov.included;
           const d = c.rings.map((ring) => "M" + ring.map(([x, y]) => px(x).toFixed(1) + " " + py(y).toFixed(1)).join("L") + "Z").join("");
-          const p = el("path", { d, class: "land", fill: css(inModel ? "--empty" : "--grid"), stroke: css("--line"), "stroke-width": 0.4 * zoom });
+          const p = el("path", { d, class: "land", fill: css(inModel ? "--map-land" : "--map-off", $("mapwrap")), stroke: css("--map-line", $("mapwrap")), "stroke-width": 0.4 * zoom });
           p.onmousemove = (e) => showTip(e, `<b>${c.name}</b><br>` + (inModel
             ? `FEWS NET monitors it. ${cov.regions} regions in this tool.`
             : cov ? `FEWS NET monitors it, but it is left out: ${cov.reason}.` : "Not monitored by FEWS NET, so no data here."));
@@ -695,7 +701,7 @@
         });
         shown.forEach((g) => {
           const r = byKey.get(g.pcode + "|" + state.date), v = r ? r[sc.pred] : null, info = NAME.get(g.pcode);
-          const dot = el("circle", { cx: px(g.lon), cy: py(g.lat), r: state.country === "All" ? 1.7 : Math.max(0.12, vbW * 0.009), fill: ramp(v), stroke: css("--ink"),
+          const dot = el("circle", { cx: px(g.lon), cy: py(g.lat), r: state.country === "All" ? 1.7 : Math.max(0.12, vbW * 0.009), fill: ramp(v), stroke: state.sc === "dark" ? css("--night") : css("--ink"),
             tabindex: 0, role: "button", "aria-label": `${info.region}, ${info.country}: ${pct(v)} forecast in crisis` });
           if (state.region === g.pcode) dot.classList.add("sel");
           dot.onmousemove = (e) => showTip(e, tipHtml(r, info.region, info.country));

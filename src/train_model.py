@@ -2,8 +2,8 @@
 
 Walk-forward evaluation: to forecast assessment date T, the model is trained only on
 assessments whose outcome was already known at the information cutoff (T - 4 months).
-Variants, baselines and comparisons were fixed before the world results were seen
-(docs/adr/0001-world-coverage.md). Earlier 3-country results: results/three_countries/.
+Variants, baselines and comparisons were fixed before the world results were seen.
+Earlier 3-country results: results/three_countries_*.
 
 Run:  python3 src/train_model.py   (after build_dataset.py)
 """
@@ -46,15 +46,19 @@ def model(feats):
                                          categorical_features=[f == "country_id" for f in feats])
 
 
+def calls(d, col, last="last_share3", threshold=CRISIS):
+    """(in crisis, forecast at or above threshold, was in crisis at the last assessment)."""
+    return d.y_share3 >= CRISIS, d[col] >= threshold, d[last] >= CRISIS
+
+
 def score(d, col, last="last_share3"):
     d = d.dropna(subset=[col, "y_share3"])
-    y, p = d.y_share3 >= CRISIS, d[col] >= CRISIS
-    was = d[last] >= CRISIS
+    y, p, was = calls(d, col, last)
     tp, fp, fn = (y & p).sum(), (~y & p).sum(), (y & ~p).sum()
     onset, recov = y & ~was, ~y & was
     f = lambda a, b: round(float(a) / float(b), 3) if b else None  # noqa: E731
     return {
-        "n": int(len(d)), "mae": round(float((d[col] - d.y_share3).abs().mean()), 3),
+        "n": int(len(d)), "mae": round(float((d[col] - d.y_share3).abs().mean()), 3) if len(d) else None,
         "accuracy": f((y == p).sum(), len(d)), "precision": f(tp, tp + fp), "recall": f(tp, tp + fn),
         "f1": f(2 * tp, 2 * tp + fp + fn),
         "onsets": int(onset.sum()), "onsets_caught": int((onset & p).sum()),
@@ -81,6 +85,28 @@ def world_shapes():
                 rings.append(ring)
         out.append({"iso2": f["properties"]["ISO_A2_EH"], "name": f["properties"]["NAME"], "rings": rings})
     return out
+
+
+# Payout trigger test: pay a region one flat payout when its forecast share in IPC 3+ is at least
+# the threshold, 4 months ahead. Scored on the saved test forecasts, only where every source has
+# one. Thresholds were fixed before the results were seen; nothing is tuned.
+PAYOUT_SOURCES = {k: c for k, c in {**COLS, **DARK_COLS}.items() if k != "satellite"}
+
+
+def payout_rule(d, col, threshold):
+    crisis, pay, was = calls(d, col, threshold=threshold)
+    new = crisis & ~was  # in crisis now, not at the previous assessment
+    hits, false = int((pay & crisis).sum()), int((pay & ~crisis).sum())
+    return {"payouts": int(pay.sum()), "hits": hits, "false_alarms": false,
+            "crises": int(crisis.sum()), "new_crises": int(new.sum()), "new_crises_paid": int((pay & new).sum()),
+            "false_alarms_per_hit": round(false / hits, 2) if hits else None}
+
+
+def payout(pred):
+    """Payout rules scored on the saved test forecasts (results/predictions.csv)."""
+    d = pred[(pred.target_date >= TEST_FROM) & pred.y_share3.notna()].dropna(subset=[*PAYOUT_SOURCES.values(), "last_share3"])
+    return {"cases": int(len(d)), "countries": int(d.cc.nunique()), "dates": int(d.target_date.nunique()),
+            "rules": {f"{s}@{t}": payout_rule(d, c, t) for t in [0.3, 0.5] for s, c in PAYOUT_SOURCES.items()}}
 
 
 def main():
@@ -159,8 +185,10 @@ def main():
                 "last_share3", "months_since_ipc", "r3q", "price_yoy", "price_is_national", "fews_proj_share3",
                 "last_share3_dark", "months_since_ipc_dark", "pred_full", "pred_sat", "pred_dark",
                 "pred_persist", "pred_persist_dark"]
-    df[out_cols].round(4).to_csv(ROOT / "results" / "predictions.csv", index=False)
+    pred = df[out_cols].round(4)
+    pred.to_csv(ROOT / "results" / "predictions.csv", index=False)
     json.dump(metrics, open(ROOT / "results" / "metrics.json", "w"), indent=1, ensure_ascii=False)
+    json.dump(payout(pred), open(ROOT / "results" / "payout.json", "w"), indent=1)
 
     def recs(d):
         return json.loads(d.round(3).to_json(orient="records"))
@@ -185,8 +213,8 @@ def main():
         "world": world_shapes(),
         "misses": recs(misses),
     }
-    (ROOT / "prototype" / "data.js").write_text("window.EWS_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n")
-    print("\nwrote results/ and prototype/data.js")
+    (ROOT / "dashboard" / "data.js").write_text("window.EWS_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n")
+    print("\nwrote results/ and dashboard/data.js")
 
 
 if __name__ == "__main__":

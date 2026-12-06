@@ -1,13 +1,14 @@
 """Independent accuracy audit. Fails loudly if the data or the reported numbers are wrong.
 
 Checks
+  0. Region-matching rule: fixed examples of norm() and unit_region().
   1. Raw data: region shares in panel.csv are recomputed straight from each country's FEWS NET
      file with a simpler rule than the build uses (unit name part equals the OCHA admin-1 name).
   2. Coverage: results/coverage.json agrees with the panel.
   3. No leakage: every feature is dated at or before the cutoff (target - 4 months).
   4. Sanity: ranges, duplicates, test rows have forecasts.
   5. Metrics: results/metrics.json is recomputed from results/predictions.csv; the frozen
-     3-country results are recomputed from results/three_countries/.
+     3-country results are recomputed from results/three_countries_*.
   6. README: every number in the results tables matches the metrics files.
 
 Run:  python3 src/verify.py   (after build_dataset.py and train_model.py)
@@ -22,8 +23,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from train_model import COLS, DARK_COLS, TEST_FROM, score  # noqa: E402
-from world import WORLD, countries, load_cod  # noqa: E402
+from train_model import COLS, DARK_COLS, TEST_FROM, payout, score  # noqa: E402
+from build_dataset import WORLD, countries, load_cod, norm, unit_region  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 fails, passes = [], 0
@@ -48,6 +49,32 @@ panel = pd.read_csv(ROOT / "data/processed/panel.csv")
 pred = pd.read_csv(ROOT / "results/predictions.csv")
 metrics = json.load(open(ROOT / "results/metrics.json"))
 coverage = json.load(open(ROOT / "results/coverage.json"))
+
+print("0. region-matching rule")
+A1 = pd.DataFrame({"pcode": ["CD1", "CD2", "KE1", "KE2", "HT1"],
+                   "names": [["Kasai"], ["Lomami"], ["Trans Nzoia"], ["Mandera"], ["North", "Nord"]]})
+A2 = pd.DataFrame({"name": ["Bandiagara"], "parent": ["CD2"]})
+GT = pd.DataFrame({"pcode": ["GT1", "GT2"], "names": [["Guatemala"], ["Quiche"]]})
+CO = pd.DataFrame({"pcode": ["CO1"], "names": [["Amazonas"]]})
+for name, got, want in [
+    ("accents, case and generic words dropped", norm("Région de Tombouctou"), "tombouctou"),
+    ("'State' dropped", norm("Upper Nile State"), "upper nile"),
+    ("'City' dropped", norm("Addis Ababa City"), "addis ababa"),
+    ("punctuation to spaces", norm("Nord-Kivu"), "nord kivu"),
+    ("distinguishing words kept", norm("Upper Nile") == norm("Nile"), False),
+    ("country suffix skipped", unit_region("Fishing and Staples Riverine, Mweka, Kasai, Democratic Republic of "
+                                           "the Congo, Congo, The Democratic Republic of the", A1, A2), "CD1"),
+    ("right-most admin-1 wins", unit_region("Central Trans Nzoia, Trans Nzoia, Rift Valley, Kenya", A1, A2), "KE1"),
+    ("other-language name", unit_region("Torbeck, Les Cayes, Nord, Haiti", A1, A2), "HT1"),
+    ("admin-2 gives its parent", unit_region("Center-eastern Millet and Livestock, Bandiagara, Mali", A1, A2), "CD2"),
+    ("livelihood-zone name never used", unit_region("Mandera, Somewhere, Kenya", A1, A2), None),
+    ("country name is not a region", unit_region("Highlands, Canilla, Quiche, Guatemala", GT, None), "GT2"),
+    ("region named like the country", unit_region("Urban, Mixco, Guatemala, Guatemala", GT, None), "GT1"),
+    ("admin unit has no zone part", unit_region("Amazonas, Colombia", CO, None, zone_first=False), "CO1"),
+    ("zone part ignored", unit_region("Amazonas, Colombia", CO, None), None),
+    ("no match gives None", unit_region("Zone, Nowhere, Atlantis", A1, A2), None),
+]:
+    check(name, got == want, f"got {got!r}")
 
 print("1. raw-data spot check (every country)")
 checked = 0
@@ -111,8 +138,8 @@ for key, col in DARK_COLS.items():
     check(f"dark paired '{key}' recomputed",
           score(test[test.last_share3_dark.notna()], col, "last_share3_dark") == metrics["dark_paired"][key])
 
-three = json.load(open(ROOT / "results/three_countries/metrics.json"))
-tp = pd.read_csv(ROOT / "results/three_countries/predictions.csv")
+three = json.load(open(ROOT / "results/three_countries_metrics.json"))
+tp = pd.read_csv(ROOT / "results/three_countries_predictions.csv")
 tt = tp[(tp.target_date >= TEST_FROM) & tp.y_share3.notna()]
 for key, col in {"persistence": "pred_persist", "full": "pred_full", "full_conf": "pred_full_conf", "satellite": "pred_sat",
                  "remote": "pred_remote", "fews": "fews_proj_share3", "full_tfm": "pred_full_tfm",
@@ -125,17 +152,33 @@ for key, col in {"persistence_dark": "pred_persist_dark", "dark": "pred_dark", "
 print("6. README")
 lookup = {**metrics, "three_all": three["all"], "three_dark": three["dark"]}
 readme = (ROOT / "README.md").read_text()
-n_rows = 0
-for line in readme.splitlines():
-    m_ = re.match(r"\| .*<!-- (\w+)\.(\w+) --> *\| *(\d+)% *\| *(\d+) of (\d+) *\| *(\d+) points *\| *(\d+) *\|", line)
-    if not m_:
-        continue
-    n_rows += 1
+
+
+def readme_rows(pattern):
+    """Every README table row that matches pattern."""
+    return [m_ for m_ in (re.match(pattern, line) for line in readme.splitlines()) if m_]
+
+
+rows = readme_rows(r"\| .*<!-- (\w+)\.(\w+) --> *\| *(\d+)% *\| *(\d+) of (\d+) *\| *(\d+) points *\| *(\d+) *\|")
+for m_ in rows:
     m = lookup[m_.group(1)][m_.group(2)]
     ok = (int(m_.group(3)) == pct(m["accuracy"]) and int(m_.group(4)) == m["onsets_caught"]
           and int(m_.group(5)) == m["onsets"] and int(m_.group(6)) == pct(m["mae"]) and int(m_.group(7)) == m["n"])
     check(f"README row {m_.group(1)}.{m_.group(2)} matches metrics", ok, f"metrics={m}")
-check("README results tables were found and checked", n_rows >= 10, f"rows={n_rows}")
+check("README results tables were found and checked", len(rows) >= 10, f"rows={len(rows)}")
+
+print("7. payout trigger")
+pj = json.load(open(ROOT / "results/payout.json"))
+check("results/payout.json recomputed from predictions.csv", payout(pred) == pj)
+rows = readme_rows(r"\| .*<!-- payout\.(\S+) --> *\| *(\d+) *\| *(\d+) *\| *(\d+) of (\d+) *\| *(\d+) of (\d+) *\|")
+for m_ in rows:
+    r = pj["rules"][m_.group(1)]
+    got = [int(g) for g in m_.groups()[1:]]
+    want = [r["payouts"], r["false_alarms"], r["hits"], r["crises"], r["new_crises_paid"], r["new_crises"]]
+    check(f"README payout row {m_.group(1)} matches", got == want, f"README={got} json={want}")
+check("README payout table found with every rule", len(rows) == len(pj["rules"]), f"rows={len(rows)}")
+check("README payout case count matches", f"{pj['cases']:,} test cases ({pj['countries']} countries, "
+      f"{pj['dates']} assessment dates" in readme)
 
 print(f"\n{passes} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch the raw data for every FEWS NET country listed in src/world_countries.csv into
+# Fetch the raw data for every FEWS NET country listed in data/world_countries.csv into
 # data/raw/world/ (git-ignored, about 2.6 GB). Existing files are kept, so a rerun resumes.
 #   fews_ipc_<CC>.csv            FEWS NET IPC classifications, full history (fdw.fews.net)
 #   fews_ipc_current.csv         FEWS NET current situation, all countries, since Oct 2025
@@ -22,7 +22,7 @@ get ne_110m_admin_0_countries.geojson \
   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson
 get fews_ipc_current.csv "https://fdw.fews.net/api/ipcphase.csv?scenario=CS&start_date=2025-10-01"
 
-tail -n +2 "$ROOT/src/world_countries.csv" | tr -d '\r' | while IFS=, read -r name cc iso3 rain price cod; do
+tail -n +2 "$ROOT/data/world_countries.csv" | tr -d '\r' | while IFS=, read -r name cc iso3 rain price cod; do
   get "fews_ipc_${cc}.csv" "https://fdw.fews.net/api/ipcphase.csv?country_code=${cc}"
   [ -n "$rain" ] && get "${iso3}-rainfall-subnat-full.csv" "$rain"
   [ -n "$price" ] && get "wfp_food_prices_${iso3}.csv" "$price"
