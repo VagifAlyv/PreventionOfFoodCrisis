@@ -69,6 +69,23 @@ FEWS NET analysts make the best trigger: at 50% they pay the most crises and the
 
 Limits: one flat payout per region (the data has shares of area, not numbers of people), no money amounts, and a payout to a region where aid then prevented the crisis counts as wasted.
 
+## Early alert for regions getting worse
+
+The forecasts above do not beat repeating the last assessment, because most regions stay where they are. An agency mainly needs to know which regions are about to get worse. The early alert answers that: at each assessment date it lists the 20 regions, not in crisis at the last assessment, most likely to be in crisis 4 months later.
+
+- **Model:** the same kind of trees, trained to predict the change from the last assessment, from rainfall, prices, the last assessment, its age and trend, and the month. Walk-forward, like the rest: trained only on outcomes known at the cutoff.
+- **Scored on** 3,221 test cases (35 countries, 12 assessment dates) where every method has a value; 251 of them slid into crisis.
+- **Rules fixed before the results were seen:** 20 alerts per date, compared with the 20 regions closest to the line (highest share at the last assessment), the 20 highest in FEWS NET's projection, and random picks. Where scores tie at the cut-off, the count is the average over random tie-breaks, so some counts have decimals.
+
+| Alerts chosen by <!-- alerts --> | Real slides among 240 alerts |
+| --- | --- |
+| This tool <!-- alerts.model --> | 91 (38%) |
+| Closest to the line <!-- alerts.closest --> | 79 (33%) |
+| FEWS NET analysts' projection <!-- alerts.fews --> | 148 (62%) |
+| Random picks <!-- alerts.random --> | 19 (8%) |
+
+The tool catches 11.7 more real slides than the closest-to-the-line rule over the test period (95% range 5.0 to 18.5, bootstrap over dates). This is the first test where it beats the simple baseline. FEWS NET analysts still catch far more, so the alert is most useful where their assessments are missing. Results are in `metrics.json` under `alerts`.
+
 ## Earlier 3-country experiments
 
 Before the world version, the model was tested on Ethiopia, Somalia and South Sudan (39 regions, 479 test cases) with two extra inputs. Neither helped, and neither is used for the world model. The results are frozen in `results/three_countries_*` and can be rebuilt from commit 93b27f6.

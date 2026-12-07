@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from train_model import COLS, DARK_COLS, TEST_FROM, payout, score  # noqa: E402
+from train_model import COLS, DARK_COLS, TEST_FROM, alerts, payout, score  # noqa: E402
 from build_dataset import WORLD, countries, load_cod, norm, unit_region  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -179,6 +179,21 @@ for m_ in rows:
 check("README payout table found with every rule", len(rows) == len(pj["rules"]), f"rows={len(rows)}")
 check("README payout case count matches", f"{pj['cases']:,} test cases ({pj['countries']} countries, "
       f"{pj['dates']} assessment dates" in readme)
+
+print("8. early alert")
+al = metrics["alerts"]
+check("metrics.json alerts recomputed from predictions.csv", alerts(pred) == al)
+rows = readme_rows(r"\| .*<!-- alerts\.(\w+) --> *\| *(\d+) \((\d+)%\) *\|")
+for m_ in rows:
+    v = al["caught"][m_.group(1)]
+    want = [int(Decimal(str(v)).quantize(Decimal(1), ROUND_HALF_UP)), pct(round(v / al["alerts"], 3))]
+    check(f"README alert row {m_.group(1)} matches", [int(m_.group(2)), int(m_.group(3))] == want, f"want {want}")
+check("README alert table has every method", len(rows) == len(al["caught"]), f"rows={len(rows)}")
+d_ = al["model_minus_closest"]
+check("README alert counts and range match",
+      f"{al['cases']:,} test cases ({al['countries']} countries, {al['dates']} assessment dates)" in readme
+      and f"{al['slides']} of them slid" in readme and f"among {al['alerts']} alerts" in readme
+      and f"catches {d_['diff']} more real slides" in readme and f"(95% range {d_['lo']} to {d_['hi']}," in readme)
 
 print(f"\n{passes} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)

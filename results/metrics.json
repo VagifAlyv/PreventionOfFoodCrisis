@@ -3111,5 +3111,23 @@
   }
  },
  "test_countries": 38,
- "test_regions": 633
+ "test_regions": 633,
+ "alerts": {
+  "cases": 3221,
+  "countries": 35,
+  "dates": 12,
+  "slides": 251,
+  "alerts": 240,
+  "caught": {
+   "model": 91.0,
+   "closest": 79.3,
+   "fews": 147.8,
+   "random": 18.8
+  },
+  "model_minus_closest": {
+   "diff": 11.7,
+   "lo": 5.0,
+   "hi": 18.5
+  }
+ }
 }

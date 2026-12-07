@@ -109,6 +109,47 @@ def payout(pred):
             "rules": {f"{s}@{t}": payout_rule(d, c, t) for t in [0.3, 0.5] for s, c in PAYOUT_SOURCES.items()}}
 
 
+# Early alert: each assessment date, list the regions not in crisis at the last assessment that are
+# most likely to be in crisis 4 months later. The alert model predicts the change from the last
+# assessment. Rules fixed before results were seen: 20 alerts per date; compared with the 20 regions
+# closest to the line (highest last share), FEWS NET's projection, and random picks.
+ALERT_FEATS = ["month", "last_share3", "months_since_ipc", "ipc_trend", "r1q", "r3q", "r3q_min12",
+               "r3q_mean6", "price_yoy", "price_3m"]
+ALERTS_PER_DATE = 20
+ALERT_SOURCES = {"model": "pred_alert", "closest": "pred_persist", "fews": "fews_proj_share3"}
+
+
+def top_hits(score_, slid, k):
+    """Expected slides among the k highest scores; ties at the cut-off are split evenly (random tie-break)."""
+    if len(score_) <= k:
+        return float(slid.sum())
+    cut = score_.sort_values(ascending=False).iloc[k - 1]
+    above, at = score_ > cut, score_ == cut
+    return float(slid[above].sum() + (k - above.sum()) * slid[at].mean())
+
+
+def alerts(pred):
+    """Early-alert scores on the saved test forecasts, on cases where every source has a value."""
+    d = pred[(pred.target_date >= TEST_FROM) & pred.y_share3.notna() & (pred.last_share3 < CRISIS)]
+    d = d.dropna(subset=list(ALERT_SOURCES.values()))
+    slid = d.y_share3 >= CRISIS
+    per = {}
+    for date, g in d.groupby("target_date"):
+        s = slid[g.index]
+        k = min(ALERTS_PER_DATE, len(g))
+        per[date] = {**{n: top_hits(g[c], s, k) for n, c in ALERT_SOURCES.items()},
+                     "random": k * float(s.mean()), "alerts": k}
+    per = pd.DataFrame(per).T
+    rng = np.random.default_rng(0)
+    boots = [(per.model - per.closest)[ix].sum() for ix in (rng.choice(per.index, len(per)) for _ in range(2000))]
+    return {"cases": int(len(d)), "countries": int(d.cc.nunique()), "dates": int(len(per)),
+            "slides": int(slid.sum()), "alerts": int(per.alerts.sum()),
+            "caught": {n: round(float(per[n].sum()), 1) for n in [*ALERT_SOURCES, "random"]},
+            "model_minus_closest": {"diff": round(float((per.model - per.closest).sum()), 1),
+                                    "lo": round(float(np.percentile(boots, 2.5)), 1),
+                                    "hi": round(float(np.percentile(boots, 97.5)), 1)}}
+
+
 def main():
     df = pd.read_csv(PROC / "panel.csv")
     ccs = sorted(df.cc.unique())
@@ -117,7 +158,7 @@ def main():
     df["k"] = pd.PeriodIndex(df.cutoff, freq="M")
     labelled = df.dropna(subset=["y_share3"])
 
-    for v in VARIANTS:
+    for v in [*VARIANTS, "alert"]:
         df["pred_" + v] = np.nan
     for T in sorted(df[df.target_date >= TEST_FROM].t.unique()):
         idx = df.index[df.t == T]
@@ -127,6 +168,10 @@ def main():
             tr = labelled[labelled.t <= (k - 12 if v == "dark" else k)]
             m = model(feats).fit(tr[feats], tr.y_share3)
             df.loc[idx, "pred_" + v] = np.clip(m.predict(df.loc[idx, feats]), 0, 1)
+        tr = labelled[(labelled.t <= k) & labelled.last_share3.notna()]
+        m = model(ALERT_FEATS).fit(tr[ALERT_FEATS], tr.y_share3 - tr.last_share3)
+        has = df.loc[idx, "last_share3"].notna()
+        df.loc[idx[has.values], "pred_alert"] = np.clip(df.loc[idx[has.values], "last_share3"] + m.predict(df.loc[idx[has.values], ALERT_FEATS]), 0, 1)
         print("forecast", T, flush=True)
     df["pred_persist"] = df.last_share3
     df["pred_persist_dark"] = df.last_share3_dark
@@ -184,8 +229,10 @@ def main():
     out_cols = ["country", "cc", "pcode", "region", "target_date", "cutoff", "y_share3", "n_units",
                 "last_share3", "months_since_ipc", "r3q", "price_yoy", "price_is_national", "fews_proj_share3",
                 "last_share3_dark", "months_since_ipc_dark", "pred_full", "pred_sat", "pred_dark",
-                "pred_persist", "pred_persist_dark"]
+                "pred_persist", "pred_persist_dark", "pred_alert"]
     pred = df[out_cols].round(4)
+    metrics["alerts"] = alerts(pred)
+    print("\nearly alert:", metrics["alerts"])
     pred.to_csv(ROOT / "results" / "predictions.csv", index=False)
     json.dump(metrics, open(ROOT / "results" / "metrics.json", "w"), indent=1, ensure_ascii=False)
     json.dump(payout(pred), open(ROOT / "results" / "payout.json", "w"), indent=1)
@@ -207,7 +254,8 @@ def main():
         "fews_countries": current.rename(columns={"country_code": "cc"}).to_dict("records"),
         "rows": recs(df[df.target_date >= "2018-01"][["country", "cc", "pcode", "region", "target_date", "cutoff", "y_share3",
                                                         "last_share3", "last_share3_dark", "fews_proj_share3", "pred_full",
-                                                        "pred_sat", "pred_dark", "pred_persist", "pred_persist_dark"]]),
+                                                        "pred_sat", "pred_dark", "pred_persist", "pred_persist_dark",
+                                                        "pred_alert", "r3q", "price_yoy", "months_since_ipc"]]),
         "regions": recs(regions),
         "monthly": recs(mo),
         "world": world_shapes(),
