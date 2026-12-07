@@ -13,7 +13,6 @@ It covers 633 admin-1 regions in 38 countries, every country FEWS NET monitors t
 | What | How |
 | --- | --- |
 | Dashboard (world map, both scenarios) | Open `dashboard/index.html` in a browser. Nothing to install. |
-| Slides | `forecasting-hunger.pptx` |
 | Check every number | `python3 src/verify.py` (exits with an error if any check fails) |
 
 The switch at the top of the dashboard moves between "monitoring working" and "monitoring gone dark" (newest usable assessment at least 12 months old).
