@@ -10,3 +10,7 @@ __pycache__/
 
 # 39-country raw data (about 2.6 GB); fetch with src/download.sh
 data/raw/world/
+
+# presentation files stay local
+*.pptx
+speech.md
