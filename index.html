@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Forecasting hunger where monitoring has gone dark</title>
+    <title>Early alert for regions sliding into food crisis</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,49 +13,25 @@
     <style>
       :root {
         color-scheme: light;
-        --paper: #eef1ef;
-        --surface: #f8faf9;
-        --ink: #17212b;
-        --ink2: #44505b;
-        --muted: #737e88;
-        --line: #c9d1ce;
-        --grid: #dde3e1;
-        --obs: #1d5fa8;
-        --model: #5b3fa8;
-        --fews: #17796f;
-        --dark: #34475a;
-        --empty: #dfe5e3;
-        --note: #e4ebe8;
-        --note-line: #17212b;
-        --focus: #1d5fa8;
-        --night: #0f1b27;
-        --night-land: #243849;
-        --night-line: #3a5368;
-        --night-ink: #c9d6e2;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          color-scheme: dark;
-          --paper: #11171d;
-          --surface: #161e25;
-          --ink: #e4eaee;
-          --ink2: #a8b3bc;
-          --muted: #76818b;
-          --line: #2a343d;
-          --grid: #212a32;
-          --obs: #5e9de6;
-          --model: #a08ae8;
-          --fews: #4cb5a8;
-          --dark: #8a9aab;
-          --empty: #24303a;
-          --note: #1a232b;
-          --note-line: #a8b3bc;
-          --focus: #5e9de6;
-          --night: #080e14;
-          --night-land: #1c2b38;
-          --night-line: #2f4354;
-          --night-ink: #9fb0bf;
-        }
+        --paper: #ffffff;
+        --surface: #f4f6f8;
+        --ink: #0f2a43;
+        --ink2: #44556a;
+        --muted: #7a8794;
+        --line: #dde2e8;
+        --grid: #e8ecf0;
+        --obs: #0f2a43;
+        --model: #e08a00;
+        --fews: #1f8a70;
+        --dark: #7a8794;
+        --empty: #e8ecf0;
+        --note: #f4f6f8;
+        --note-line: #f5a623;
+        --focus: #0f2a43;
+        --night: #0f2a43;
+        --night-land: #24415c;
+        --night-line: #3a5874;
+        --night-ink: #c7d3e0;
       }
       * {
         box-sizing: border-box;
@@ -79,10 +55,10 @@
         letter-spacing: -0.005em;
       }
       h1 {
-        font-size: clamp(40px, 6vw, 76px);
-        line-height: 0.95;
-        margin: 0 0 20px;
-        max-width: 19ch;
+        font-size: clamp(32px, 4.4vw, 52px);
+        line-height: 1.02;
+        margin: 0 0 14px;
+        max-width: 24ch;
         text-wrap: balance;
       }
       h2 {
@@ -110,9 +86,9 @@
         max-width: 76ch;
       }
       section {
-        border-top: 2px solid var(--ink);
-        padding: 18px 0 8px;
-        margin-top: 48px;
+        border-top: 1px solid var(--line);
+        padding: 22px 0 8px;
+        margin-top: 40px;
       }
       button,
       select {
@@ -231,11 +207,6 @@
       }
       .switch button[aria-pressed="true"] b {
         color: #fff;
-      }
-      @media (prefers-color-scheme: dark) {
-        #scLive[aria-pressed="true"] b {
-          color: var(--paper);
-        }
       }
       .row {
         display: flex;
@@ -371,6 +342,35 @@
         display: inline-block;
         flex: none;
       }
+      details.more {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      details.more > summary {
+        cursor: pointer;
+        font-weight: 650;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      details.more > section:first-of-type {
+        border-top: 0;
+        margin-top: 8px;
+      }
+      .bars {
+        display: grid;
+        grid-template-columns: max-content minmax(60px, 1fr) max-content;
+        gap: 8px 12px;
+        align-items: center;
+        margin: 12px 0;
+        max-width: 720px;
+        font-size: 14px;
+      }
+      .bars i {
+        height: 16px;
+        border-radius: 2px;
+        display: block;
+      }
       .note {
         background: var(--note);
         border-left: 3px solid var(--note-line);
@@ -494,14 +494,11 @@
   </head>
   <body>
     <main>
-      <h1>Forecasting hunger where monitoring has gone dark</h1>
+      <h1>Early alert for regions sliding into food crisis</h1>
       <p class="lede">
-        In 2025 FEWS NET, the main famine early-warning system, went offline for
-        months after its funding stopped. This tool forecasts, four months
-        ahead, how much of each region will be in crisis (IPC phase 3 or worse),
-        using data nobody has to collect on the ground: satellite rainfall and
-        market prices. Every score below comes from forecasts the model made
-        before the outcome was known.
+        FEWS NET, the main famine early-warning system, went offline for months
+        in 2025. This tool uses free rainfall and price data to forecast four
+        months ahead and to list the regions to check first.
       </p>
 
       <div class="hero">
@@ -523,15 +520,12 @@
             <span><span class="lbl">Country</span><select id="countrySel" aria-label="Country"></select></span>
             <span><span class="lbl">Forecast for</span><select id="dateSel" aria-label="Forecast date"></select></span>
           </div>
-          <h3 style="margin-top: 20px" id="watchTitle"></h3>
-          <p class="sub" id="watchSub" style="margin: 0"></p>
-          <ul class="watch" id="watch"></ul>
           <div class="ramp" id="ramp"></div>
         </div>
       </div>
 
       <section>
-        <h2 id="alertTitle">Early alert: regions likely to slide into crisis</h2>
+        <h2 id="alertTitle">Early alert: 20 regions to check first</h2>
         <p class="sub" id="alertSub"></p>
         <div class="scroll"><table id="alertTable"></table></div>
         <div class="note" id="alertNote"></div>
@@ -550,21 +544,19 @@
           <select id="regionSel" aria-label="Region"></select>
         </div>
         <p class="sub">
-          Share of the region's monitored units in IPC phase 3 or worse. Above
-          the dashed 50% line the region counts as in crisis. Forecasts appear
-          for the test period only, each made four months before its date.
+          Share of the region in IPC phase 3 or worse. Above the dashed 50% line
+          it counts as in crisis.
         </p>
         <div class="legend" id="lineLegend"></div>
         <div class="scroll"><svg id="line"></svg></div>
         <div class="grid3" id="smalls"></div>
       </section>
 
+      <details class="more">
+      <summary>More detail: every region, largest misses, inputs</summary>
       <section>
         <h2 id="heatTitle">Every region, every assessment</h2>
-        <p class="sub">
-          One cell per region and FEWS NET assessment date, for the chosen
-          country (or the country of the chosen region). Click a row to open that region.
-        </p>
+        <p class="sub">One cell per region and assessment date. Click a row to open that region.</p>
         <div class="row" style="margin: 12px 0 4px">
           <span><span class="lbl">Show</span><span class="seg" id="modeSeg"></span></span>
         </div>
@@ -585,6 +577,8 @@
           <ul class="plain sub" id="lessons"></ul>
         </section>
       </div>
+
+      </details>
 
       <footer id="foot"></footer>
     </main>
@@ -611,7 +605,7 @@
       const SC = {
         live: {
           pred: "pred_full", base: "pred_persist", last: "last_share3", metrics: () => D.metrics.paired,
-          name: "This tool", baseName: "Assume nothing changes",
+          name: "This tool", baseName: "Repeat the last assessment",
         },
         dark: {
           pred: "pred_dark", base: "pred_persist_dark", last: "last_share3_dark",
@@ -634,9 +628,9 @@
       const REG = new Map(D.regions.map((g) => [g.pcode, g]));
       const NAME = new Map(D.rows.map((r) => [r.pcode, r]));
 
-      /* IPC-derived ramp: share of a region in phase 3+ */
+      /* one warm ramp: share of a region in phase 3+ */
       const STOPS = [
-        [0, "#e4ebe3"], [0.2, "#f6dc6b"], [0.5, "#e67800"], [0.75, "#c80000"], [1, "#640000"],
+        [0, "#eef1f4"], [0.2, "#fbe3a8"], [0.5, "#f5a623"], [0.75, "#c2410c"], [1, "#7a1c05"],
       ];
       function ramp(v) {
         if (v == null) return css("--empty");
@@ -721,10 +715,10 @@
         D.regions.filter((g) => g.lat == null).forEach((g) => { const c = NAME.get(g.pcode)?.country; if (c) miss[c] = (miss[c] || 0) + 1; });
         const noDot = Object.entries(miss).map(([c, n]) => `${n} in ${c}`);
         const inc = [...COV.values()].filter((c) => c.included).length, out = [...COV.values()].filter((c) => !c.included).map((c) => `${c.country}: ${c.reason}`);
-        $("mapNote").textContent = `Shaded: the ${inc} FEWS NET countries in this tool` + (out.length ? ` (left out: ${out.join("; ")})` : "") +
-          `. Grey: not monitored by FEWS NET, so no data, which does not mean no hunger. Each dot is one region at its OCHA centre point. Click a country to zoom in.` +
-          (noDot.length ? ` Regions with no centre point in the OCHA table are not drawn: ${noDot.join(", ")}.` : "");
+        $("mapNote").textContent = `Each dot is one region, coloured by its forecast. Grey countries are not monitored by FEWS NET. Click a country to zoom in.`;
+        NO_DOT = noDot;
       }
+      let NO_DOT = [];
       function tipHtml(r, region, country) {
         if (!r) return `<b>${region}, ${country}</b><br>No forecast for this date`;
         const sc = SC[state.sc];
@@ -736,27 +730,7 @@
 
       /* watch list */
       function watch() {
-        const sc = SC[state.sc];
-        const rows = testRows.filter((r) => r.target_date === state.date && inCountry(r) && r[sc.pred] != null)
-          .sort((a, b) => b[sc.pred] - a[sc.pred]);
-        const future = state.date > lastObserved;
-        $("watchTitle").textContent = `${future ? "Forecast" : "Forecast made"} for ${fmtDate(state.date)}, highest first`;
-        $("watchSub").textContent = future
-          ? `Made with data up to ${fmtDate(rows[0]?.cutoff || state.date)}. The outcome is not known yet: treat this as a watch list.`
-          : `Made with data up to ${fmtDate(rows[0]?.cutoff || state.date)}. ` +
-            (rows.some((r) => r.y_share3 != null) ? "The outcome is known; compare in the region detail." : "FEWS NET published no assessment for this date.");
-        $("watch").innerHTML = rows.slice(0, 9).map((r) => {
-          const ch = r[sc.last] == null ? null : r[sc.pred] - r[sc.last];
-          const arrow = ch == null ? "–" : ch > 0.05 ? `▲ ${Math.round(ch * 100)} pts` : ch < -0.05 ? `▼ ${Math.round(-ch * 100)} pts` : "steady";
-          return `<li data-k="${key(r)}" tabindex="0"><span>${r.region} <span class="c">${r.country}</span></span>
-            <span class="n">${pct(r[sc.pred])}</span><span class="ch">${arrow}</span></li>`;
-        }).join("");
-        $("watch").querySelectorAll("li").forEach((li) => {
-          li.onclick = () => pick(li.dataset.k);
-          li.onkeydown = (e) => { if (e.key === "Enter") pick(li.dataset.k); };
-        });
-        $("ramp").innerHTML = `<span>0% of region in crisis</span><i style="background:${rampCss}"></i><span>100%</span>
-          <span>· arrows compare with the last assessment the model could use</span>`;
+        $("ramp").innerHTML = `<span>0% of region in crisis</span><i style="background:${rampCss}"></i><span>100%</span>`;
       }
 
       /* scoreboard */
@@ -769,7 +743,6 @@
           ? [
               ["persistence", sc.baseName, "--muted", "Repeat the last known status. Hard to beat."],
               ["full", sc.name, "--model", "Rainfall, prices and the last assessment."],
-              ["satellite", "No ground data at all", "--dark", "Rainfall and prices only."],
               ["fews", "FEWS NET analysts", "--fews", "Human experts with field teams."],
             ]
           : [
@@ -786,29 +759,24 @@
             <div class="d">average error ${Math.round(m.mae * 100)} points</div>
             <div class="x">${d}</div></div>`;
         }).join("");
-        $("scoreTitle").textContent = state.sc === "live" ? "How accurate is it while monitoring works?" : "How accurate is it once monitoring stops?";
+        $("scoreTitle").textContent = state.sc === "live" ? "Full forecast while monitoring works" : "Full forecast once monitoring stops";
         $("scoreSub").textContent =
           `Every assessment from ${fmtDate(D.test_from)} to ${fmtDate(lastObserved)}` +
-          (state.country === "All" ? ` in ${D.metrics.test_regions} regions of ${D.metrics.test_countries} countries, counting only cases with an earlier assessment to compare against.` : ` in ${state.country}.`) +
-          ` For each date the model was retrained using only outcomes known at the time.` +
-          (state.sc === "dark" ? " In this scenario the newest assessment it may use is at least 12 months older than the data cutoff, and it is trained only on outcomes known by then." : "");
-        const s1 = (v) => (v < 0 ? "−" : "+") + Math.abs(v * 100).toFixed(1);
-        const ci = (k) => CI[k] ? `; difference ${s1(CI[k].diff)} points, 95% range ${s1(CI[k].lo)} to ${s1(CI[k].hi)}` : "";
+          (state.country === "All" ? `, ${D.metrics.test_regions} regions in ${D.metrics.test_countries} countries, cases with an earlier assessment only.` : ` in ${state.country}.`) +
+          ` The model was retrained for each date on outcomes known at the time.` +
+          (state.sc === "dark" ? " Here the newest assessment it may use is at least 12 months old." : "");
         if (state.sc === "live") {
           const p = M.persistence, f = M.full, w = M.fews;
           $("scoreNote").innerHTML =
-            `<b>Honest reading:</b> while a recent assessment exists, the tool does not beat simply repeating it ` +
-            `(${pct(f.accuracy)} against ${pct(p.accuracy)}${state.country === "All" ? ci("full") : ""}). Food crises persist, so that baseline is strong. ` +
-            `Its value is turning points: it foresaw ${f.onsets_caught} of ${f.onsets} new crises, the baseline none, and FEWS NET analysts ${w.onsets_caught} of ${w.onsets}. ` +
+            `The full forecast does not beat repeating the last assessment: ${pct(f.accuracy)} correct crisis calls against ${pct(p.accuracy)}. ` +
+            `It foresaw ${f.onsets_caught} of ${f.onsets} new crises` + (w ? `; FEWS NET analysts foresaw ${w.onsets_caught} of ${w.onsets}` : "") + `. ` +
             `Where monitoring works, keep the analysts.`;
         } else {
           const p = M.persistence_dark, f = M[darkKey];
           $("scoreNote").innerHTML =
-            `<b>Honest reading:</b> once the newest assessment is a year old, the tool's average error is ${Math.round(f.mae * 100)} points against ${Math.round(p.mae * 100)} for repeating the old assessment` +
-            `${state.country === "All" ? ci(darkKey) : ""}, and the two fail differently. Repeating the old assessment cannot foresee any change. ` +
-            `The tool foresaw <b>${f.onsets_caught} of ${f.onsets}</b> new crises and ${f.recoveries_caught} of ${f.recoveries} recoveries, ` +
-            (f.precision == null ? "and it called no region in crisis. " : `and when it calls a crisis it is right ${pct(f.precision)} of the time (old assessment: ${pct(p.precision)}). `) +
-            `It misses more existing crises (${pct(f.recall)} found against ${pct(p.recall)}), so it should flag regions for a check, not replace one.`;
+            `With a year-old assessment the tool's average error is ${Math.round(f.mae * 100)} points, against ${Math.round(p.mae * 100)} for repeating the old assessment. ` +
+            `It foresaw ${f.onsets_caught} of ${f.onsets} new crises; the old assessment foresaw none. ` +
+            `It finds fewer existing crises (${pct(f.recall)} against ${pct(p.recall)}), so it can flag regions for a check and cannot replace one.`;
         }
       }
 
@@ -1003,7 +971,7 @@
             <td class="num">${pct(r[sc.pred])}</td><td class="num">${pct(state.sc === "live" ? r.fews_proj_share3 : r[sc.base])}</td></tr>`).join("") + "</tbody>";
         const impKey = state.sc === "live" ? "full" : (D.importance[darkKey] ? darkKey : "full");
         const imp = D.importance[impKey].filter((i) => i.importance > 0).slice(0, 8), mx = imp[0]?.importance || 1;
-        $("impSub").textContent = `How much the error grows when each input is scrambled, for the ${state.sc === "live" ? "standard" : "dark-scenario"} model. Longer bar means it depends on it more.`;
+        $("impSub").textContent = `How much the error grows when each input is scrambled. A longer bar means the model depends on it more.`;
         $("imp").innerHTML = imp.map((i) => `<div style="display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:10px;align-items:center;font-size:13px;margin:6px 0">
           <span>${i.feature}</span><span><span class="bar" style="width:${Math.max(1.5, (i.importance / mx) * 100)}%"></span></span></div>`).join("");
         const CI = D.metrics.mae_diff_ci, sg = (v) => (v < 0 ? "−" : "+") + Math.abs(v * 100).toFixed(1);
@@ -1017,11 +985,11 @@
           `${Object.keys(D.coverage).length - left.length} of ${Object.keys(D.coverage).length} FEWS NET countries are included` + (left.length ? `; left out: ${left.map((c) => `${c.country} (${c.reason})`).join(", ")}.` : "."),
         ];
         lessons.push(`No assessments exist for ${gapDates.map(fmtDate).join(" and ") || "some periods"}, the months of the 2025 funding stop.`);
+        if (NO_DOT.length) lessons.push(`Regions with no centre point in the OCHA table are not drawn on the map: ${NO_DOT.join(", ")}.`);
         $("lessons").innerHTML = lessons.map((t) => `<li>${t}</li>`).join("");
         $("foot").innerHTML =
-          `Data: FEWS NET Data Warehouse (IPC classifications); WFP food prices and CHIRPS rainfall indicators via HDX; ` +
-          `OCHA admin-boundary tables (COD-AB) via HDX; country outlines from Natural Earth. Model: gradient-boosted trees, ${D.train_rows} training cases before ${fmtDate(D.test_from)}, ${D.test_rows} test cases. ` +
-          `Built ${D.generated}. Student prototype for a university course, not for operational use. All numbers can be checked with <code>python3 src/verify.py</code>.`;
+          `Data: FEWS NET; WFP food prices and CHIRPS rainfall via HDX; OCHA region tables; Natural Earth outlines. ` +
+          `Student prototype for a university course, not for operational use. Built ${D.generated}. All numbers can be checked with <code>python3 src/verify.py</code>.`;
       }
 
       /* early alert: regions not in crisis at the last assessment, ranked by the alert model */
@@ -1031,7 +999,7 @@
           .sort((a, b) => b.pred_alert - a.pred_alert).slice(0, 20);
         const known = rows.some((r) => r.y_share3 != null);
         $("alertSub").textContent = `${fmtDate(state.date)}, made with data up to ${fmtDate(rows[0]?.cutoff || state.date)}. ` +
-          `The 20 regions${state.country === "All" ? "" : " in " + state.country} that were not in crisis at their last assessment, ranked by the forecast of the alert model. ` +
+          `Regions${state.country === "All" ? "" : " in " + state.country} not in crisis at their last assessment, most likely to be in crisis 4 months later. ` +
           (known ? "The last column shows what happened." : "The outcome is not known yet.") +
           (state.sc === "dark" ? " The alert model uses the latest assessment, so this list is the same in both scenarios." : "");
         const price = (v) => v == null ? "–" : ((Math.exp(v) - 1) * 100 > 0 ? "+" : "") + Math.round((Math.exp(v) - 1) * 100) + "%";
@@ -1045,9 +1013,12 @@
             (known ? `<td class="num">${r.y_share3 == null ? "–" : pct(r.y_share3) + (r.y_share3 >= 0.5 ? ", in crisis" : "")}</td>` : "") + `</tr>`).join("")
             : `<tr><td colspan="7">No region qualifies for this date and country.</td></tr>`) + "</tbody>";
         $("alertTable").querySelectorAll("tr[data-k]").forEach((tr) => (tr.onclick = () => pick(tr.dataset.k)));
-        $("alertNote").innerHTML = `<b>Tested on ${A.dates} past dates, 20 alerts each:</b> ${Math.round(c.model)} of ${A.alerts} alerts were real slides into crisis, ` +
-          `against ${Math.round(c.closest)} for the 20 regions closest to the line, ${Math.round(c.fews)} for FEWS NET analysts and ${Math.round(c.random)} for random picks. ` +
-          `It beats the simple rule (${A.model_minus_closest.diff.toFixed(1)} more real slides, 95% range ${A.model_minus_closest.lo.toFixed(1)} to ${A.model_minus_closest.hi.toFixed(1)}) but not the analysts, so it is most useful where their assessments are missing.`;
+        const bars = [["This tool", c.model, "--model"], ["20 regions closest to the crisis line", c.closest, "--muted"],
+          ["FEWS NET analysts' projection", c.fews, "--ink"], ["Random picks", c.random, "--line"]];
+        $("alertNote").innerHTML = `<b>Test on ${A.dates} past dates: real slides into crisis among ${A.alerts} alerts</b>` +
+          `<div class="bars">` + bars.map(([n, v, col]) =>
+            `<span>${n}</span><i style="width:${(v / c.fews) * 100}%;background:var(${col})"></i><b>${Math.round(v)} (${pct(v / A.alerts)})</b>`).join("") + `</div>` +
+          `The tool caught ${A.model_minus_closest.diff.toFixed(1)} more real slides than the simple rule (95% range ${A.model_minus_closest.lo.toFixed(1)} to ${A.model_minus_closest.hi.toFixed(1)}).`;
       }
 
       function render() {
