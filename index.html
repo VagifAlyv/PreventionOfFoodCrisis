@@ -531,6 +531,13 @@
       </div>
 
       <section>
+        <h2 id="alertTitle">Early alert: regions likely to slide into crisis</h2>
+        <p class="sub" id="alertSub"></p>
+        <div class="scroll"><table id="alertTable"></table></div>
+        <div class="note" id="alertNote"></div>
+      </section>
+
+      <section>
         <h2 id="scoreTitle">How accurate is it?</h2>
         <p class="sub" id="scoreSub"></p>
         <div class="score" id="score"></div>
@@ -1017,6 +1024,32 @@
           `Built ${D.generated}. Student prototype for a university course, not for operational use. All numbers can be checked with <code>python3 src/verify.py</code>.`;
       }
 
+      /* early alert: regions not in crisis at the last assessment, ranked by the alert model */
+      function alertList() {
+        const A = D.metrics.alerts, c = A.caught;
+        const rows = testRows.filter((r) => r.target_date === state.date && inCountry(r) && r.pred_alert != null && r.last_share3 < 0.5)
+          .sort((a, b) => b.pred_alert - a.pred_alert).slice(0, 20);
+        const known = rows.some((r) => r.y_share3 != null);
+        $("alertSub").textContent = `${fmtDate(state.date)}, made with data up to ${fmtDate(rows[0]?.cutoff || state.date)}. ` +
+          `The 20 regions${state.country === "All" ? "" : " in " + state.country} that were not in crisis at their last assessment, ranked by the forecast of the alert model. ` +
+          (known ? "The last column shows what happened." : "The outcome is not known yet.") +
+          (state.sc === "dark" ? " The alert model uses the latest assessment, so this list is the same in both scenarios." : "");
+        const price = (v) => v == null ? "–" : ((Math.exp(v) - 1) * 100 > 0 ? "+" : "") + Math.round((Math.exp(v) - 1) * 100) + "%";
+        $("alertTable").innerHTML =
+          `<thead><tr><th>Region</th><th class="num">Last assessment</th><th class="num">Alert forecast</th><th class="num">Rainfall, 3 months</th>` +
+          `<th class="num">Cereal prices, 12 months</th><th class="num">Assessment age at cutoff</th>${known ? '<th class="num">Observed</th>' : ""}</tr></thead><tbody>` +
+          (rows.length ? rows.map((r) => `<tr data-k="${key(r)}" style="cursor:pointer"><td>${r.region} <span class="sub">${r.country}</span></td>` +
+            `<td class="num">${pct(r.last_share3)}</td><td class="num"><b>${pct(r.pred_alert)}</b></td>` +
+            `<td class="num">${r.r3q == null ? "–" : Math.round(r.r3q) + "% of normal"}</td><td class="num">${price(r.price_yoy)}</td>` +
+            `<td class="num">${r.months_since_ipc == null ? "–" : Math.round(r.months_since_ipc) + " months"}</td>` +
+            (known ? `<td class="num">${r.y_share3 == null ? "–" : pct(r.y_share3) + (r.y_share3 >= 0.5 ? ", in crisis" : "")}</td>` : "") + `</tr>`).join("")
+            : `<tr><td colspan="7">No region qualifies for this date and country.</td></tr>`) + "</tbody>";
+        $("alertTable").querySelectorAll("tr[data-k]").forEach((tr) => (tr.onclick = () => pick(tr.dataset.k)));
+        $("alertNote").innerHTML = `<b>Tested on ${A.dates} past dates, 20 alerts each:</b> ${Math.round(c.model)} of ${A.alerts} alerts were real slides into crisis, ` +
+          `against ${Math.round(c.closest)} for the 20 regions closest to the line, ${Math.round(c.fews)} for FEWS NET analysts and ${Math.round(c.random)} for random picks. ` +
+          `It beats the simple rule (${A.model_minus_closest.diff.toFixed(1)} more real slides, 95% range ${A.model_minus_closest.lo.toFixed(1)} to ${A.model_minus_closest.hi.toFixed(1)}) but not the analysts, so it is most useful where their assessments are missing.`;
+      }
+
       function render() {
         $("scLive").setAttribute("aria-pressed", state.sc === "live");
         $("scDark").setAttribute("aria-pressed", state.sc === "dark");
@@ -1035,6 +1068,7 @@
         detail();
         heat();
         statics();
+        alertList();
       }
       $("scLive").onclick = () => { state.sc = "live"; render(); };
       $("scDark").onclick = () => { state.sc = "dark"; render(); };
