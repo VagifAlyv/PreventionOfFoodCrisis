@@ -497,7 +497,7 @@
       <h1>Early alert for regions sliding into food crisis</h1>
       <p class="lede">
         FEWS NET, the main famine early-warning system, went offline for months
-        in 2025. This tool uses free rainfall and price data to forecast four
+        in 2025. This tool uses free rainfall, price and conflict data to forecast four
         months ahead and to list the regions to check first.
       </p>
 
@@ -742,12 +742,13 @@
         const defs = state.sc === "live"
           ? [
               ["persistence", sc.baseName, "--muted", "Repeat the last known status. Hard to beat."],
-              ["full", sc.name, "--model", "Rainfall, prices and the last assessment."],
+              ["full", sc.name, "--model", "Rainfall, prices, conflict and the region's past assessments."],
               ["fews", "FEWS NET analysts", "--fews", "Human experts with field teams."],
+              ["hybrid", "Analysts, corrected by the tool", "--ink", "The analysts' projection plus the tool's correction. It did not improve on the analysts."],
             ]
           : [
               ["persistence_dark", sc.baseName, "--muted", "What you are left with when monitoring stops."],
-              [darkKey, sc.name, "--model", "Year-old assessment plus rainfall and prices."],
+              [darkKey, sc.name, "--model", "Year-old assessments plus rainfall, prices and conflict."],
             ];
         $("score").innerHTML = defs.map(([k, name, col, d]) => {
           const m = M[k];
@@ -768,7 +769,7 @@
         if (state.sc === "live") {
           const p = M.persistence, f = M.full, w = M.fews;
           $("scoreNote").innerHTML =
-            `The full forecast does not beat repeating the last assessment: ${pct(f.accuracy)} correct crisis calls against ${pct(p.accuracy)}. ` +
+            `The full forecast makes ${pct(f.accuracy)} correct crisis calls, against ${pct(p.accuracy)} for repeating the last assessment; its average error is ${Math.round(f.mae * 100)} points against ${Math.round(p.mae * 100)}. ` +
             `It foresaw ${f.onsets_caught} of ${f.onsets} new crises` + (w ? `; FEWS NET analysts foresaw ${w.onsets_caught} of ${w.onsets}` : "") + `. ` +
             `Where monitoring works, keep the analysts.`;
         } else {
@@ -981,14 +982,16 @@
           "The last ground assessment matters most. When it is recent, nothing else adds much.",
           `Across all countries, the tool's average error compared with repeating the last assessment: ${rng(CI.full)} while monitoring works, and ${rng(CI.dark)} against the year-old assessment in the dark.`,
           `Rainfall and prices alone: ${rng(CI.satellite)} against repeating the last assessment.`,
-          `Conflict data and Google's TimesFM forecasts were tested on Ethiopia, Somalia and South Sudan first and did not help, so they are not used here (details in the README).`,
+          `This is version 2 of the tool. It adds each region's assessment history and conflict deaths. Against version 1 its average error changed by ${rng(CI.full_vs_v1)} while monitoring works and ${rng(CI.dark_vs_v1)} in the dark. It was chosen on 2017 to 2021 dates only.`,
+          `On large misses (root-mean-square error) the tool does better than repeating the last assessment: ${rng(D.metrics.rmse_diff_ci.full)} while monitoring works and ${rng(D.metrics.rmse_diff_ci.dark)} in the dark. This measure was added after the first results were seen.`,
+          `Correcting the analysts' projection with the tool did not improve it: ${rng(CI.hybrid)} average error against the analysts.`,
           `${Object.keys(D.coverage).length - left.length} of ${Object.keys(D.coverage).length} FEWS NET countries are included` + (left.length ? `; left out: ${left.map((c) => `${c.country} (${c.reason})`).join(", ")}.` : "."),
         ];
         lessons.push(`No assessments exist for ${gapDates.map(fmtDate).join(" and ") || "some periods"}, the months of the 2025 funding stop.`);
         if (NO_DOT.length) lessons.push(`Regions with no centre point in the OCHA table are not drawn on the map: ${NO_DOT.join(", ")}.`);
         $("lessons").innerHTML = lessons.map((t) => `<li>${t}</li>`).join("");
         $("foot").innerHTML =
-          `Data: FEWS NET; WFP food prices and CHIRPS rainfall via HDX; OCHA region tables; Natural Earth outlines. ` +
+          `Data: FEWS NET; WFP food prices and CHIRPS rainfall via HDX; UCDP conflict events; OCHA region tables; Natural Earth outlines. ` +
           `Student prototype for a university course, not for operational use. Built ${D.generated}. All numbers can be checked with <code>python3 src/verify.py</code>.`;
       }
 
@@ -1014,7 +1017,7 @@
             : `<tr><td colspan="7">No region qualifies for this date and country.</td></tr>`) + "</tbody>";
         $("alertTable").querySelectorAll("tr[data-k]").forEach((tr) => (tr.onclick = () => pick(tr.dataset.k)));
         const bars = [["This tool", c.model, "--model"], ["20 regions closest to the crisis line", c.closest, "--muted"],
-          ["FEWS NET analysts' projection", c.fews, "--ink"], ["Random picks", c.random, "--line"]];
+          ["FEWS NET analysts' projection", c.fews, "--ink"], ["Analysts, corrected by the tool", c.hybrid, "--fews"], ["Random picks", c.random, "--line"]];
         $("alertNote").innerHTML = `<b>Test on ${A.dates} past dates: real slides into crisis among ${A.alerts} alerts</b>` +
           `<div class="bars">` + bars.map(([n, v, col]) =>
             `<span>${n}</span><i style="width:${(v / c.fews) * 100}%;background:var(${col})"></i><b>${Math.round(v)} (${pct(v / A.alerts)})</b>`).join("") + `</div>` +
