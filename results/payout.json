@@ -13,13 +13,13 @@
    "false_alarms_per_hit": 0.28
   },
   "full@0.3": {
-   "payouts": 1406,
-   "hits": 1110,
-   "false_alarms": 296,
+   "payouts": 1450,
+   "hits": 1128,
+   "false_alarms": 322,
    "crises": 1268,
    "new_crises": 227,
-   "new_crises_paid": 92,
-   "false_alarms_per_hit": 0.27
+   "new_crises_paid": 101,
+   "false_alarms_per_hit": 0.29
   },
   "fews@0.3": {
    "payouts": 1462,
@@ -29,6 +29,15 @@
    "new_crises": 227,
    "new_crises_paid": 190,
    "false_alarms_per_hit": 0.24
+  },
+  "hybrid@0.3": {
+   "payouts": 1426,
+   "hits": 1170,
+   "false_alarms": 256,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 182,
+   "false_alarms_per_hit": 0.22
   },
   "persistence_dark@0.3": {
    "payouts": 1281,
@@ -40,13 +49,13 @@
    "false_alarms_per_hit": 0.4
   },
   "dark@0.3": {
-   "payouts": 1103,
-   "hits": 827,
-   "false_alarms": 276,
+   "payouts": 1401,
+   "hits": 996,
+   "false_alarms": 405,
    "crises": 1268,
    "new_crises": 227,
-   "new_crises_paid": 72,
-   "false_alarms_per_hit": 0.33
+   "new_crises_paid": 119,
+   "false_alarms_per_hit": 0.41
   },
   "persistence@0.5": {
    "payouts": 1216,
@@ -58,13 +67,13 @@
    "false_alarms_per_hit": 0.17
   },
   "full@0.5": {
-   "payouts": 986,
-   "hits": 897,
-   "false_alarms": 89,
+   "payouts": 1114,
+   "hits": 990,
+   "false_alarms": 124,
    "crises": 1268,
    "new_crises": 227,
-   "new_crises_paid": 13,
-   "false_alarms_per_hit": 0.1
+   "new_crises_paid": 27,
+   "false_alarms_per_hit": 0.13
   },
   "fews@0.5": {
    "payouts": 1235,
@@ -74,6 +83,15 @@
    "new_crises": 227,
    "new_crises_paid": 165,
    "false_alarms_per_hit": 0.11
+  },
+  "hybrid@0.5": {
+   "payouts": 1177,
+   "hits": 1070,
+   "false_alarms": 107,
+   "crises": 1268,
+   "new_crises": 227,
+   "new_crises_paid": 143,
+   "false_alarms_per_hit": 0.1
   },
   "persistence_dark@0.5": {
    "payouts": 1058,
@@ -85,13 +103,13 @@
    "false_alarms_per_hit": 0.31
   },
   "dark@0.5": {
-   "payouts": 606,
-   "hits": 536,
-   "false_alarms": 70,
+   "payouts": 871,
+   "hits": 710,
+   "false_alarms": 161,
    "crises": 1268,
    "new_crises": 227,
-   "new_crises_paid": 16,
-   "false_alarms_per_hit": 0.13
+   "new_crises_paid": 53,
+   "false_alarms_per_hit": 0.23
   }
  }
 }

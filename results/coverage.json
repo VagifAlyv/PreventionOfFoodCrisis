@@ -10,6 +10,8 @@
   "regions_with_prices": 31,
   "price_rows_matched": 19006,
   "price_rows_total": 21305,
+  "conflict_events_matched": 34022,
+  "conflict_events_total": 42638,
   "first_assessment": "2011-04",
   "last_assessment": "2026-10"
  },
@@ -24,6 +26,8 @@
   "regions_with_prices": 1,
   "price_rows_matched": 635,
   "price_rows_total": 635,
+  "conflict_events_matched": 2012,
+  "conflict_events_total": 2116,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -38,6 +42,8 @@
   "regions_with_prices": 11,
   "price_rows_matched": 60494,
   "price_rows_total": 67928,
+  "conflict_events_matched": 105,
+  "conflict_events_total": 105,
   "first_assessment": "2026-10",
   "last_assessment": "2026-10"
  },
@@ -52,6 +58,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 42906,
+  "conflict_events_matched": 639,
+  "conflict_events_total": 2928,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -66,6 +74,8 @@
   "regions_with_prices": 1,
   "price_rows_matched": 3514,
   "price_rows_total": 53306,
+  "conflict_events_matched": 299,
+  "conflict_events_total": 3218,
   "first_assessment": "2020-02",
   "last_assessment": "2026-10"
  },
@@ -80,6 +90,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 32564,
   "price_rows_total": 32564,
+  "conflict_events_matched": 2491,
+  "conflict_events_total": 2507,
   "first_assessment": "2020-02",
   "last_assessment": "2026-10"
  },
@@ -94,6 +106,8 @@
   "regions_with_prices": 16,
   "price_rows_matched": 11506,
   "price_rows_total": 11506,
+  "conflict_events_matched": 2003,
+  "conflict_events_total": 2148,
   "first_assessment": "2026-02",
   "last_assessment": "2026-10"
  },
@@ -108,6 +122,8 @@
   "regions_with_prices": 21,
   "price_rows_matched": 40100,
   "price_rows_total": 45268,
+  "conflict_events_matched": 417,
+  "conflict_events_total": 510,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -122,6 +138,8 @@
   "regions_with_prices": 20,
   "price_rows_matched": 17505,
   "price_rows_total": 17505,
+  "conflict_events_matched": 17209,
+  "conflict_events_total": 17648,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -136,6 +154,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 0,
+  "conflict_events_matched": 20,
+  "conflict_events_total": 364,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -150,6 +170,8 @@
   "regions_with_prices": 22,
   "price_rows_matched": 38124,
   "price_rows_total": 38124,
+  "conflict_events_matched": 9789,
+  "conflict_events_total": 10574,
   "first_assessment": "2018-10",
   "last_assessment": "2026-10"
  },
@@ -164,6 +186,8 @@
   "regions_with_prices": 13,
   "price_rows_matched": 4103,
   "price_rows_total": 4225,
+  "conflict_events_matched": 189,
+  "conflict_events_total": 214,
   "first_assessment": "2026-02",
   "last_assessment": "2026-02"
  },
@@ -178,6 +202,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 30426,
   "price_rows_total": 33625,
+  "conflict_events_matched": 3618,
+  "conflict_events_total": 7397,
   "first_assessment": "2011-04",
   "last_assessment": "2026-10"
  },
@@ -192,6 +218,8 @@
   "regions_with_prices": 1,
   "price_rows_matched": 3021,
   "price_rows_total": 3729,
+  "conflict_events_matched": 527,
+  "conflict_events_total": 589,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -206,6 +234,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 12234,
   "price_rows_total": 12234,
+  "conflict_events_matched": 566,
+  "conflict_events_total": 651,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -220,6 +250,8 @@
   "regions_with_prices": 2,
   "price_rows_matched": 675,
   "price_rows_total": 1183,
+  "conflict_events_matched": 145,
+  "conflict_events_total": 145,
   "first_assessment": "2026-02",
   "last_assessment": "2026-10"
  },
@@ -234,6 +266,8 @@
   "regions_with_prices": 1,
   "price_rows_matched": 1637,
   "price_rows_total": 12865,
+  "conflict_events_matched": 780,
+  "conflict_events_total": 1286,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -248,6 +282,8 @@
   "regions_with_prices": 8,
   "price_rows_matched": 4852,
   "price_rows_total": 4852,
+  "conflict_events_matched": 356,
+  "conflict_events_total": 3151,
   "first_assessment": "2026-02",
   "last_assessment": "2026-10"
  },
@@ -267,6 +303,8 @@
   "regions_with_prices": 21,
   "price_rows_matched": 18208,
   "price_rows_total": 20368,
+  "conflict_events_matched": 12,
+  "conflict_events_total": 47,
   "first_assessment": "2016-02",
   "last_assessment": "2026-10"
  },
@@ -281,6 +319,8 @@
   "regions_with_prices": 3,
   "price_rows_matched": 30981,
   "price_rows_total": 30981,
+  "conflict_events_matched": 0,
+  "conflict_events_total": 0,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -295,6 +335,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 83562,
   "price_rows_total": 83562,
+  "conflict_events_matched": 3576,
+  "conflict_events_total": 3706,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -309,6 +351,8 @@
   "regions_with_prices": 10,
   "price_rows_matched": 26716,
   "price_rows_total": 26716,
+  "conflict_events_matched": 1762,
+  "conflict_events_total": 1800,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -323,6 +367,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 13851,
+  "conflict_events_matched": 1651,
+  "conflict_events_total": 5657,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -337,6 +383,8 @@
   "regions_with_prices": 8,
   "price_rows_matched": 60887,
   "price_rows_total": 60887,
+  "conflict_events_matched": 904,
+  "conflict_events_total": 935,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -351,6 +399,8 @@
   "regions_with_prices": 14,
   "price_rows_matched": 38666,
   "price_rows_total": 38666,
+  "conflict_events_matched": 9473,
+  "conflict_events_total": 9531,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -365,6 +415,8 @@
   "regions_with_prices": 4,
   "price_rows_matched": 5134,
   "price_rows_total": 5134,
+  "conflict_events_matched": 2871,
+  "conflict_events_total": 10119,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -379,6 +431,8 @@
   "regions_with_prices": 13,
   "price_rows_matched": 10641,
   "price_rows_total": 13215,
+  "conflict_events_matched": 4312,
+  "conflict_events_total": 7543,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -393,6 +447,8 @@
   "regions_with_prices": 10,
   "price_rows_matched": 17774,
   "price_rows_total": 17774,
+  "conflict_events_matched": 829,
+  "conflict_events_total": 1096,
   "first_assessment": "2011-01",
   "last_assessment": "2026-06"
  },
@@ -407,6 +463,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 6472,
   "price_rows_total": 6571,
+  "conflict_events_matched": 2221,
+  "conflict_events_total": 4585,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -421,6 +479,8 @@
   "regions_with_prices": 15,
   "price_rows_matched": 11866,
   "price_rows_total": 12861,
+  "conflict_events_matched": 3569,
+  "conflict_events_total": 5738,
   "first_assessment": "2018-12",
   "last_assessment": "2026-06"
  },
@@ -435,6 +495,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 0,
+  "conflict_events_matched": 36667,
+  "conflict_events_total": 88684,
   "first_assessment": "2026-02",
   "last_assessment": "2026-10"
  },
@@ -449,6 +511,8 @@
   "regions_with_prices": 5,
   "price_rows_matched": 34066,
   "price_rows_total": 34066,
+  "conflict_events_matched": 151,
+  "conflict_events_total": 156,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -463,6 +527,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 16282,
+  "conflict_events_matched": 0,
+  "conflict_events_total": 1712,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -477,6 +543,8 @@
   "regions_with_prices": 24,
   "price_rows_matched": 31677,
   "price_rows_total": 31951,
+  "conflict_events_matched": 374,
+  "conflict_events_total": 43001,
   "first_assessment": "2026-06",
   "last_assessment": "2026-10"
  },
@@ -491,6 +559,8 @@
   "regions_with_prices": 0,
   "price_rows_matched": 0,
   "price_rows_total": 0,
+  "conflict_events_matched": 964,
+  "conflict_events_total": 1511,
   "first_assessment": "2026-02",
   "last_assessment": "2026-06"
  },
@@ -505,6 +575,8 @@
   "regions_with_prices": 12,
   "price_rows_matched": 7805,
   "price_rows_total": 12552,
+  "conflict_events_matched": 4587,
+  "conflict_events_total": 6867,
   "first_assessment": "2014-10",
   "last_assessment": "2026-10"
  },
@@ -519,6 +591,8 @@
   "regions_with_prices": 9,
   "price_rows_matched": 36872,
   "price_rows_total": 39116,
+  "conflict_events_matched": 37,
+  "conflict_events_total": 41,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  },
@@ -533,6 +607,8 @@
   "regions_with_prices": 10,
   "price_rows_matched": 7055,
   "price_rows_total": 7705,
+  "conflict_events_matched": 59,
+  "conflict_events_total": 72,
   "first_assessment": "2011-01",
   "last_assessment": "2026-10"
  }

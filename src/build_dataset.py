@@ -112,6 +112,11 @@ def unit_region(full_name, adm1, adm2, idx=None, zone_first=True):
 LEAD = 4  # months between the information cutoff and the date being forecast
 DARK = 12  # "monitoring gone dark": the newest usable assessment is >= DARK months before the cutoff
 UNIT_TYPES = ["fsc_admin", "fsc_admin_lhz"]
+UCDP = ROOT / "data" / "raw" / "ucdp"
+UCDP_FILES = ["GEDEvent_v26_1.csv", "GEDEvent_v26_01_26_09.csv"]  # GED 26.1 (to 2025) + candidate events (2026)
+UCDP_NAME = {"CI": "ivory coast", "CD": "dr congo"}  # UCDP country names that differ from FEWS NET's
+CONFLICT_MONTHS = pd.period_range("1989-01", "2026-09", freq="M")  # months the UCDP files cover
+CONFLICT_LAG = 1  # UCDP candidate events are published about a month late
 
 
 def month(s):
@@ -146,6 +151,28 @@ def load_ipc(cc, idx):
             .groupby(["pcode", "scenario", "reporting_date", "projection_start", "projection_end"])
             .agg(share3=("crisis", "mean")).reset_index())
     return cs, proj, seen
+
+
+def load_conflict():
+    """UCDP events: month, deaths (best estimate), normalised country name and admin-1 name."""
+    g = pd.concat([pd.read_csv(UCDP / f, usecols=["country", "adm_1", "date_start", "best"], low_memory=False)
+                   for f in UCDP_FILES])
+    g["date"] = month(g.date_start)
+    g["ckey"] = g.country.str.split(" (", regex=False).str[0].map(norm)
+    return g
+
+
+def conflict_table(ev):
+    """Monthly log deaths over the last 3 and 12 months, and the change in the 3-month figure. No events = 0."""
+    s = ev.groupby("date").best.sum().reindex(CONFLICT_MONTHS, fill_value=0)
+    d3 = np.log1p(s.rolling(3).sum())
+    t = pd.DataFrame({"3": d3, "12": np.log1p(s.rolling(12).sum()), "chg": d3 - d3.shift(3)})
+    return {d: r for d, r in zip(t.index, t.to_dict("records"))}
+
+
+def conflict_at(table, k, tag):
+    r = table.get(k - CONFLICT_LAG)  # None after the files end -> missing
+    return {tag + n: (r[n] if r else np.nan) for n in ("3", "12", "chg")}
 
 
 def load_rain(iso3, pcodes):
@@ -205,7 +232,8 @@ def as_of(table, cutoff, cols, max_age=3):
     return t.iloc[-1][cols].to_dict()
 
 
-def ipc_features(c_r, k, suffix=""):
+def ipc_features(c_r, k, m, suffix=""):
+    """Features from the region's assessments dated at or before k; m is the calendar month being forecast."""
     past = c_r[c_r.date <= k]
     if not len(past):
         return {}
@@ -214,6 +242,10 @@ def ipc_features(c_r, k, suffix=""):
            "last_max_phase": last.max_phase, "months_since_ipc": (k - last.date).n}
     if len(past) > 1:
         out["ipc_trend"] = last.share3 - past.iloc[-2].share3
+    same = past[past.date.dt.month == m].share3  # earlier assessments in the same season
+    out.update(same_season=same.iloc[-1] if len(same) else np.nan, hist_season=same.mean(),
+               mean3=past.share3.tail(3).mean(), max24=past[past.date > k - 24].share3.max(),
+               hist_mean=past.share3.mean(), n_hist=len(past))
     return {f + suffix: v for f, v in out.items()}
 
 
@@ -221,6 +253,7 @@ def build():
     rows, monthly, coverage = [], [], {}
     extra = [pd.Period(f"{y}-{m:02d}", "M") for y in range(2022, 2028) for m in (2, 6, 10)
              if pd.Period(f"{y}-{m:02d}", "M") <= pd.Period("2027-02", "M")]
+    ged = load_conflict()
     for c in countries().itertuples():
         adm1, adm2 = load_cod(c.iso3)
         if adm1 is None:
@@ -230,6 +263,9 @@ def build():
         cs, proj, ipc_seen = load_ipc(c.cc, idx)
         rain = load_rain(c.iso3, set(adm1.pcode))
         preg, pnat, price_seen = load_prices(c.iso3, idx[0])
+        ev = ged[ged.ckey == UCDP_NAME.get(c.cc, norm(c.country))].copy()
+        ev["pcode"] = ev.adm_1.map(lambda a: idx[0].get(norm(a)) if pd.notna(a) else None)
+        cf_c = conflict_table(ev)
         info = adm1.set_index("pcode")
         regions = sorted(cs.pcode.unique())
         coverage[c.cc] = {
@@ -239,6 +275,7 @@ def build():
             "regions_with_rainfall": int(len(set(regions) & set(rain.pcode))),
             "regions_with_prices": int(len(set(regions) & set(preg.pcode))),
             "price_rows_matched": price_seen[0], "price_rows_total": price_seen[1],
+            "conflict_events_matched": int(ev.pcode.notna().sum()), "conflict_events_total": int(len(ev)),
             "first_assessment": str(cs.date.min()) if len(cs) else None,
             "last_assessment": str(cs.date.max()) if len(cs) else None,
         }
@@ -252,6 +289,7 @@ def build():
             p_r = preg[preg.pcode == pc].sort_values("date")
             pr_r = proj[proj.pcode == pc]
             name = info.loc[pc, "name"]
+            cf_r = conflict_table(ev[ev.pcode == pc])
             for T in targets:
                 if T < c_r.date.min():
                     continue  # nothing to learn from before FEWS NET covered this region
@@ -262,9 +300,9 @@ def build():
                 if len(obs):
                     row.update(y_share3=obs.share3.iloc[0], y_mean_phase=obs.mean_phase.iloc[0],
                                y_max_phase=obs.max_phase.iloc[0], n_units=obs.n_units.iloc[0])
-                row.update(ipc_features(c_r, k))
+                row.update(ipc_features(c_r, k, T.month))
                 # dark scenario: pretend nothing was assessed in the DARK months before the cutoff
-                dark = ipc_features(c_r, k - DARK, "_dark")
+                dark = ipc_features(c_r, k - DARK, T.month, "_dark")
                 if "months_since_ipc_dark" in dark:
                     dark["months_since_ipc_dark"] += DARK
                 row.update(dark)
@@ -276,6 +314,8 @@ def build():
                 else:
                     row["price_is_national"] = 0
                 row.update(pv)
+                row.update(conflict_at(cf_c, k, "cf_c"))  # whole country
+                row.update(conflict_at(cf_r, k, "cf_r"))  # events UCDP places in this region, by exact name
                 # FEWS NET's own projection for T, issued no later than the cutoff
                 fp = pr_r[(pr_r.reporting_date <= k) & (pr_r.projection_start <= T)
                           & (pr_r.projection_end >= T)]
