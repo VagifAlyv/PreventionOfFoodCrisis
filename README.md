@@ -2,7 +2,7 @@
 
 Course project for Global Issues and AI (FITE GIA).
 
-In 2025 FEWS NET, the main famine early-warning system, went offline for months after its funding stopped. In the data used here, no country has a FEWS NET assessment between October 2024 and October 2025. This project tests one question: when the ground assessments stop, how well can free rainfall, market-price and conflict data forecast food crises four months ahead?
+In 2025 FEWS NET, the main famine early-warning system, went offline for months after its funding stopped. In the data used here, no country has a regional FEWS NET assessment between October 2024 and October 2025; the only entries in that gap are one country-level figure for November 2024 in each of 30 countries. This project tests one question: when the ground assessments stop, how well can free rainfall, market-price and conflict data forecast food crises four months ahead?
 
 It covers 633 admin-1 regions in 38 countries, every country FEWS NET monitors that the data allows.
 

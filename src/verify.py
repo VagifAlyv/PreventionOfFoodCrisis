@@ -79,13 +79,16 @@ for name, got, want in [
     check(name, got == want, f"got {got!r}")
 
 print("1. raw-data spot check (every country)")
-checked = 0
+checked, gap = 0, []
 for c in countries().itertuples():
+    raw = pd.read_csv(WORLD / f"fews_ipc_{c.cc}.csv", low_memory=False, usecols=[
+        "geographic_unit_full_name", "unit_type", "fnid", "scenario", "preference_rating", "projection_start", "value"])
+    g_ = raw[(raw.scenario == "CS") & raw.value.between(1, 5) & (raw.projection_start.str[:7] > "2024-10")
+             & (raw.projection_start.str[:7] < "2025-10")]
+    gap.append(g_.assign(cc=c.cc)[["cc", "unit_type", "projection_start"]])
     adm1, _ = load_cod(c.iso3)
     if adm1 is None:
         continue
-    raw = pd.read_csv(WORLD / f"fews_ipc_{c.cc}.csv", low_memory=False, usecols=[
-        "geographic_unit_full_name", "unit_type", "fnid", "scenario", "preference_rating", "projection_start", "value"])
     raw = raw[(raw.scenario == "CS") & raw.unit_type.isin(["fsc_admin", "fsc_admin_lhz"]) & raw.value.between(1, 5)].copy()
     # simple rule: second-to-last name part equals the OCHA English admin-1 name, letter for letter
     name_to_pc = dict(zip(adm1.name, adm1.pcode))
@@ -103,6 +106,12 @@ for c in countries().itertuples():
     check(f"{c.cc}: {len(m)} region-dates re-derived from raw, share matches",
           np.allclose(m.y_share3, m["mean"], atol=1e-9), f"max diff {(m.y_share3 - m['mean']).abs().max():.4f}")
 check(f"raw spot check ran for at least 25 countries ({checked})", checked >= 25)
+gap = pd.concat(gap)  # every current-situation row dated after October 2024 and before October 2025
+check("2025 gap: no regional FEWS NET assessment between October 2024 and October 2025", (gap.unit_type == "admin0").all())
+check("2025 gap: README states what the gap does contain",
+      (gap.projection_start.str[:7] == "2024-11").all()
+      and f"one country-level figure for November 2024 in each of {gap.cc.nunique()} countries" in (ROOT / "README.md").read_text()
+      and len(gap) == gap.cc.nunique())
 
 print("2. coverage")
 for cc, v in coverage.items():
